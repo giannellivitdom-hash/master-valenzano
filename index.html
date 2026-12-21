@@ -7,44 +7,74 @@
 :root{--bg:#eef3fb;--card:#fff;--tx:#0f1b4d;--mu:#55648a;--ac:#1534a3;--ln:#cfdaf0;--ok:#0a7d3c;--ko:#b3261e;--hero1:#0405c1;--hero2:#1f4eaa;--soft:#a7c7e3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080f2e;--card:#101b47;--tx:#eaf0fb;--mu:#a9b8dc;--ac:#a7c7e3;--ln:#25367d;--ok:#4cd187;--ko:#ff8a80;--hero1:#0405c1;--hero2:#16338f;--soft:#a7c7e3;--bt:#0a1440;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#080f2e;--card:#101b47;--tx:#eaf0fb;--mu:#a9b8dc;--ac:#a7c7e3;--ln:#25367d;--ok:#4cd187;--ko:#ff8a80;--hero1:#0405c1;--hero2:#16338f;--soft:#a7c7e3;--bt:#0a1440;color-scheme:dark}
-.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:18px 16px 16px}
-.hero a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:14px;max-width:860px;margin:0 auto}
-.hero .logo{width:64px;height:64px;border-radius:14px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-.hero .t1{display:block;font-weight:300;letter-spacing:.14em;font-size:15px;line-height:1.1}.hero .t2{display:block;font-weight:800;letter-spacing:.06em;font-size:27px;line-height:1.1;text-transform:uppercase}
-.hero .t3{display:block;font-size:13px;color:var(--soft);margin-top:3px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1;min-width:96px}
-select{font:inherit;padding:12px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);width:100%;margin:6px 0 10px}
-.rec td:nth-child(2){font-weight:700}.rec .nb{color:var(--mu)}.pl{display:block;margin:10px 0;font-weight:600}
-.btnl{display:block;text-align:center;text-decoration:none;background:var(--ac);color:var(--bt,#fff);border-radius:12px;padding:14px;font-weight:700;margin:12px 0}
-.sr{position:absolute;left:-9999px}
-.box{border-top:3px solid var(--soft)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff}
+.hi{position:relative;max-width:860px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;min-height:76px}
+.mark{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:200px;height:122px;opacity:.15;pointer-events:none}
+.mbtn{position:relative;flex:none;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.16);border:0;padding:0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.mbtn span{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff}
+.mbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ttl{position:relative;color:#fff;text-decoration:none;line-height:1.1}.ttl .t1{display:block;font-weight:300;letter-spacing:.16em;font-size:13px}.ttl .t2{display:block;font-weight:800;letter-spacing:.06em;font-size:26px;text-transform:uppercase}
+.bk{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}.mo .bk{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(330px,88vw);background:var(--card);color:var(--tx);z-index:30;overflow-y:auto;padding:env(safe-area-inset-top,0px) 0 16px;transform:translateX(-102%);visibility:hidden;box-shadow:4px 0 24px rgba(0,0,0,.25)}
+.mo .drawer{transform:none;visibility:visible}
+@media (prefers-reduced-motion:no-preference){.drawer{transition:transform .22s ease,visibility 0s .22s}.mo .drawer{transition:transform .22s ease,visibility 0s}}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px;font-size:20px}.dh button{margin:0;padding:6px 12px}
+.drawer a{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;color:var(--tx);text-decoration:none;border-bottom:1px solid var(--ln)}
+.drawer a:hover,.drawer a:focus-visible{background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.drawer a>span{display:block;line-height:1.25}.drawer small{display:block;font-weight:400}
 #app{max-width:860px;margin:0 auto;padding:16px}
 h1{font-size:28px;margin:8px 0 2px}h2{font-size:22px;margin:22px 0 8px}.sub,small{color:var(--mu)}
 .box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:14px 0}
 button{font:inherit;background:var(--ac);color:var(--bt,#fff);border:0;border-radius:10px;padding:10px 16px;margin:8px 8px 0 0;cursor:pointer}
 button.alt{background:transparent;color:var(--ac);border:2px solid var(--ac)}button.on{background:var(--ac);color:var(--bt,#fff)}
-input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);margin:6px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.at{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;display:block}
-.at img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.at div{padding:8px 10px 10px;font-weight:600;line-height:1.25}.at small{display:block;font-weight:400}
+input,select{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);width:100%;margin:6px 0 14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1;min-width:96px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.at{background:var(--card);border:1px solid var(--ln);border-radius:12px;text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;padding:8px 10px}
+.at span{display:block;line-height:1.2;font-size:15px}.at small{display:block;font-size:13px}
+.ini{display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;font-weight:700;width:38px;height:38px;font-size:14px;flex:none}
+.head{display:flex;gap:16px;align-items:center;margin:10px 0}.head .ini{width:64px;height:64px;font-size:22px}
 a.back{color:var(--ac);text-decoration:none;font-weight:600}
-.head{display:flex;gap:16px;align-items:center;margin:10px 0}.head img{width:110px;border-radius:14px}
 .wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
 tr.ev{cursor:pointer}tr.sel td{background:color-mix(in srgb,var(--ac) 14%,transparent)}.pb{color:var(--ok);font-weight:700}
+.rec td:nth-child(2){font-weight:700}.rec .nb,.nb{color:var(--mu)}.pl{display:block;margin:10px 0;font-weight:600}
+.btnl{display:block;text-align:center;text-decoration:none;background:var(--ac);color:var(--bt,#fff);border-radius:12px;padding:14px;font-weight:700;margin:12px 0}
 textarea{width:100%;min-height:210px;font:16px/1.4 system-ui,sans-serif;border-radius:10px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);padding:10px;margin-top:10px}
-.ini{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;font-weight:700}.at .ini{width:100%;aspect-ratio:4/5;font-size:44px}.head .ini{width:110px;aspect-ratio:4/5;border-radius:14px;font-size:38px;flex:none}
-svg{width:100%;height:auto}svg text{fill:var(--tx);font-size:11px}svg text.up{fill:var(--ok)}svg text.dn{fill:var(--ko)}svg text.nu{fill:var(--mu)}svg text.hl{stroke:var(--card);stroke-width:3px;paint-order:stroke}svg text.bd{font-weight:700}.foot{font-size:14px;color:var(--mu);margin:26px 0 12px}
-</style></head><body><header class="hero"><a href="#" aria-label="Master Valenzano – torna alla squadra"><img class="logo" alt="" src="data:image/jpeg;base64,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"><span><span class="t1">MASTER</span><span class="t2">Valenzano</span><span class="t3">Nuoto Master · risultati della squadra</span></span></a></header>
+svg{width:100%;height:auto}svg text{fill:var(--tx);font-size:11px}svg text.up{fill:var(--ok)}svg text.dn{fill:var(--ko)}svg text.nu{fill:var(--mu)}svg text.hl{stroke:var(--card);stroke-width:3px;paint-order:stroke}svg text.bd{font-weight:700}
+.foot{font-size:14px;color:var(--mu);margin:26px 0 12px}.sr{position:absolute;left:-9999px}
+label.fl{font-weight:600;display:block;margin-top:10px}
+.pick{max-height:300px;overflow:auto;border:1px solid var(--ln);border-radius:12px;padding:4px 12px;background:var(--card);margin:6px 0}
+.pick label,.rd label{display:flex;align-items:center;gap:12px;padding:9px 0;cursor:pointer}.pick label{border-bottom:1px solid var(--ln)}
+.pick input,.rd input{width:22px;height:22px;padding:0;margin:0;border:0;flex:none;accent-color:var(--ac)}
+.cmp th{white-space:normal;min-width:88px;vertical-align:bottom}.cmp td:first-child,.cmp th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:92px}
+.cls td{white-space:normal}.cls td:nth-child(2){font-weight:700;white-space:nowrap}
+.br{display:grid;grid-template-columns:minmax(96px,36%) 1fr auto;gap:10px;align-items:center;margin:10px 0}.br .n{line-height:1.2}
+.bb{background:var(--bg);border-radius:6px;height:16px;overflow:hidden}.bb span{display:block;height:100%;background:var(--ac);opacity:.55}.bb span.top{background:var(--ok);opacity:1}.bt{white-space:nowrap;text-align:right}
+.cres{font-size:34px;font-weight:800;margin:6px 0}.err{color:var(--ko);min-height:1.4em;margin:0}
+details.box summary{cursor:pointer;font-size:20px}details.box .ar{padding:10px 0;border-top:1px solid var(--ln);margin-top:10px}
+#pa{display:none}
+@media print{@page{margin:12mm}body>*:not(#pa){display:none!important}#pa{display:block!important;color:#000;background:#fff}body{background:#fff}#pa table{width:100%;border-collapse:collapse;font-size:11px}#pa th,#pa td{border:1px solid #999;padding:3px 5px;text-align:left;white-space:normal}#pa h1{font-size:18px}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 576 352"><path fill="#fff" fill-rule="evenodd" d="M202 306C210 304 219 302 222 301C228 298 255 289 260 288C262 288 269 286 276 285L288 283L300 285C307 286 314 288 316 288C320 289 337 295 358 302C370 307 407 311 418 309C420 309 427 307 432 307C448 304 457 302 462 300C464 299 469 297 472 296C474 295 479 294 482 292C488 289 497 287 509 285C526 283 526 283 526 268C526 250 525 249 513 249C506 249 485 255 474 260C471 262 465 264 461 265C458 265 452 267 449 269C446 270 442 271 439 271C437 271 431 272 426 273C409 275 376 273 364 269C360 267 354 265 350 264C345 263 340 261 337 260C335 258 330 257 327 256C325 256 321 255 319 254C303 248 283 247 267 252C262 253 254 255 250 256C246 257 240 259 238 260C235 262 231 263 229 263C227 264 221 266 216 268C197 274 172 276 150 273C145 272 139 271 136 271C134 271 131 270 128 269C126 268 121 266 116 265C112 264 104 261 100 260C96 258 92 256 91 256C91 256 86 255 81 253C67 248 54 248 51 253C50 255 50 278 51 280C52 282 57 284 64 284C75 286 88 289 94 292C98 293 103 296 106 296C110 297 114 299 116 300C120 302 130 304 144 307C149 308 155 309 158 309C164 310 186 309 202 306ZM474 223C479 222 486 221 492 219C497 217 502 216 504 216C507 216 519 210 522 207C524 205 524 201 522 196C522 194 521 190 520 186C519 175 518 174 509 176C506 177 500 179 496 180C488 184 460 188 446 188C432 187 409 183 403 181C400 179 396 178 392 177C389 176 385 175 383 173C380 172 376 170 374 169C371 168 366 166 362 163C359 161 353 158 349 156C346 153 341 150 339 148C336 146 333 144 332 143C328 140 303 115 294 105C282 91 262 69 255 63C250 58 237 48 235 48C235 48 232 46 228 44C225 42 219 40 217 39C214 38 209 37 205 35C193 31 174 32 150 38C138 42 133 44 131 47C129 50 129 77 130 80C132 82 142 80 152 75C160 72 174 70 187 70C204 71 204 71 222 82C229 87 240 97 252 111C281 145 295 159 311 172C313 174 317 177 319 179C322 181 325 184 327 185C329 185 332 187 334 189C335 190 337 191 338 191C338 191 341 192 344 194C351 199 369 208 374 209C376 209 380 211 383 212C386 214 390 215 395 216C398 216 404 218 407 219C423 224 449 226 474 223ZM220 216C225 215 233 214 238 213C248 211 262 208 269 208C284 206 286 202 276 192C273 188 268 184 266 181C264 179 261 177 260 176C257 175 240 176 229 179C211 184 188 184 174 180C170 178 165 177 162 177C160 176 156 175 154 173C152 171 148 169 145 168C143 166 140 164 139 164C138 163 136 162 134 161C133 160 130 159 129 157C128 156 122 150 116 145C110 140 100 129 92 122C82 112 78 109 76 109C72 109 53 127 53 132C53 133 58 138 67 148C90 171 102 182 121 195C126 199 145 209 147 209C147 209 151 210 155 212C169 217 193 219 220 216ZM393 145C403 143 408 141 415 134C428 120 432 104 426 88C420 70 402 58 385 58C370 58 352 70 346 83C337 101 342 125 357 137C360 139 363 141 364 142C366 143 380 147 384 147C385 147 389 146 393 145Z"/></symbol></svg>
+<header class="hero"><div class="hi"><svg class="mark" viewBox="0 0 576 352" aria-hidden="true"><use href="#mk"/></svg>
+<button id="mb" class="mbtn" aria-label="Apri il menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<a class="ttl" href="#" aria-label="Master Valenzano – torna alla squadra"><span class="t1">MASTER</span><span class="t2">Valenzano</span></a></div></header>
+<div class="bk" id="bk"></div>
+<nav class="drawer" id="drawer" aria-label="Menu principale"><div class="dh"><b>Menu</b><button id="mc" class="alt" aria-label="Chiudi il menu">✕</button></div>
+<a href="#"><span aria-hidden="true">🏠</span><span><b>Squadra</b><small>Schede degli atleti</small></span></a>
+<a href="#archivio"><span aria-hidden="true">📁</span><span><b>Archivio meeting</b><small>PDF dei risultati, per anno</small></span></a>
+<a href="#confronta"><span aria-hidden="true">👥</span><span><b>Confronta con</b><small>Tempi di due o più atleti</small></span></a>
+<a href="#classifica"><span aria-hidden="true">🏅</span><span><b>Classifica interna</b><small>Migliori tempi di sempre</small></span></a>
+<a href="#convertitore"><span aria-hidden="true">🔁</span><span><b>Convertitore 25 ↔ 50 m</b><small>Stima del tempo nell’altra vasca</small></span></a>
+<a href="#esporta"><span aria-hidden="true">⬇️</span><span><b>Esporta risultati</b><small>PDF · CSV per Excel</small></span></a>
+<a href="#primati"><span aria-hidden="true">🏆</span><span><b>Primati italiani Master</b><small>Aggiornati al 1 dicembre 2026</small></span></a></nav>
 <div id="app"></div>
 <script src="dati.js"></script>
-<script src="foto.js" onerror="void 0"></script>
 <script src="primati.js" onerror="void 0"></script>
 <script>
-const PH=(typeof P!=="undefined")?P:{};
 const ini=n=>n.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase();
-const av=a=>PH[a.s]?`<img src="${PH[a.s]}" alt="" loading="lazy">`:`<div class="ini" aria-hidden="true">${ini(a.n)}</div>`;
+const av=a=>`<div class="ini" aria-hidden="true">${ini(a.n)}</div>`;
 const SN={SL:"Stile libero",DO:"Dorso",RA:"Rana",FA:"Farfalla",MI:"Misti"},ORD=["SL","DO","RA","FA","MI"];
 const $=s=>document.querySelector(s);
 const fmt=c=>{const m=Math.floor(c/6000),s=((c%6000)/100).toFixed(2).padStart(5,"0");return m?m+":"+s:(c/100).toFixed(2)};
@@ -63,8 +93,8 @@ function home(){const m=M.length-1;
  <div class="box"><b>Ultimo meeting</b><br>${M[m].n}<br><small>${dt(M[m].d)} · vasca ${M[m].v} m</small><br><button id="wa">Riepilogo per WhatsApp</button><div id="wab"></div></div>
  <a class="btnl" href="#primati">🏆 Primati italiani Master</a>
  <input id="q" type="search" placeholder="Cerca un atleta…" aria-label="Cerca un atleta"><div id="grid" class="grid"></div>
- <p class="foot">Lo storico comprende i meeting da dicembre 2025 a dicembre 2026 (staffette e squalifiche non incluse), quindi il “miglior tempo” potrebbe non essere quello assoluto. Le foto vengono dai cartellini federali. Se vuoi toglierla o correggere un dato, scrivi all’amministratore. “Miglior tempo” e “PB” indicano il migliore tra i risultati registrati in questa pagina.</p>`;
- const g=()=>{const q=$("#q").value.trim().toLowerCase();$("#grid").innerHTML=A.map((a,i)=>a.n.toLowerCase().includes(q)?`<a class="at" href="#${a.s}">${av(a)}<div>${a.n}<small>${a.c}</small></div></a>`:"").join("")};
+ <p class="foot">Lo storico comprende i meeting da dicembre 2025 a dicembre 2026 (staffette e squalifiche non incluse), quindi il “miglior tempo” potrebbe non essere quello assoluto. Se vuoi correggere un dato, scrivi all’amministratore. “Miglior tempo” e “PB” indicano il migliore tra i risultati registrati in questa pagina.</p>`;
+ const g=()=>{const q=$("#q").value.trim().toLowerCase();$("#grid").innerHTML=A.map((a,i)=>a.n.toLowerCase().includes(q)?`<a class="at" href="#${a.s}">${av(a)}<span><b>${a.n}</b><small>${a.c}</small></span></a>`:"").join("")};
  g();$("#q").oninput=g;
  $("#wa").onclick=()=>{const t=summary(m);$("#wab").innerHTML=`<textarea id="wt" readonly></textarea><button id="cp">Copia il testo</button>`;const x=$("#wt");x.value=t;x.focus();x.select();
  $("#cp").onclick=()=>{x.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}$("#cp").textContent=ok?"Copiato ✓":"Seleziona e copia a mano"}}}
@@ -139,7 +169,136 @@ function primati(){
  const sc=$("#pc");if(sc)sc.onchange=()=>{PC=sc.value;primati()};
  const sr=$("#pr");if(sr)sr.onchange=()=>{PR_REL=sr.value.replace(" Mista"," Mistaffetta");primati()};
 }
-function route(){const h=location.hash.slice(1),i=A.findIndex(a=>a.s===h);SEL=null;h==="primati"?primati():i>=0?detail(i):home();window.scrollTo(0,0)}
+const SX={"barone-vito":"M","basile-vito":"M","belgiorno-francesco":"M","boezio-francesco":"M","busco-pasquale":"M","carella-francesco":"M","carone-cristina":"F","cavone-maria":"F","cuppari-claudia":"F","de-cristofaro-chiara":"F","de-monte-valentina":"F","di-cagno-francesco":"M","errede-elisa":"F","errede-gianluigi":"M","falco-giuseppe":"M","favia-francesco":"M","ferrara-pasquale":"M","giannelli-vito-domenico":"M","massaro-francesco":"M","motta-angela-pia":"F","pacucci-giovanni":"M","pepe-alessio":"M","pietroforte-sebastiano":"M","pitrolo-alessandra":"F","pontrelli-roberto":"M","ricci-valeria":"F","rizzuti-luca":"M","saponaro-nicola":"M","spontella-maria-rosa":"F","stilla-giovanni":"M","tagariello-giuseppina-antonia":"F"};
+const D=A.map(a=>SX[a.s]);
+const ds=d=>{const x=d.split("-");return x[2]+"/"+x[1]+"/"+x[0].slice(2)};
+const rr=(i,k,v)=>R.filter(r=>r[0]==i&&r[2]==k&&r[3]>0&&M[r[1]].v==v);
+const bt=(i,k,v)=>{const l=rr(i,k,v);return l.length?Math.min(...l.map(r=>r[3])):0};
+const yv=()=>[25,50].filter(x=>R.some(r=>r[3]>0&&M[r[1]].v==x));
+const vtabs=cur=>`<div class="tabs">${yv().map(v=>`<button class="${v==cur?"on":"alt"}" data-v="${v}">Vasca ${v} m</button>`).join("")}</div>`;
+const plist=(ids,sel)=>ids.map(i=>`<label><input type="checkbox" value="${i}"${sel.has(i)?" checked":""}><span>${A[i].n} <small>${A[i].c}</small></span></label>`).join("");
+const back=`<p><a class="back" href="#">← Tutta la squadra</a></p>`;
+const filt=(box,q)=>{box.querySelectorAll("label").forEach(l=>{l.style.display=l.textContent.toLowerCase().includes(q.toLowerCase())?"":"none"})};
+
+const AR=[[7,[["Classifica società","ClassificaSocietàMaster_261130_222234.pdf"],["Risultati mattina","RISULTATI-trofeo-A.-Rondinone_MATTINA.pdf"],["Risultati pomeriggio","RISULTATI-trofeo-A.-Rondinone_POMERIGGIO.pdf"],["Risultati con parziali","RISULTATI-trofeo-A.-Rondinone_con-parziali.pdf"]]],
+[8,[],"https://winter-swim-risultati.vercel.app"],
+[6,[["Risultati","13° Trofeo estivo 2026.pdf"]]],
+[5,[["Risultati","8^ TROFEO MASTER OTRE' 2026.pdf"]]],
+[4,[["Risultati","14^ Trofeo PAOLO PINTO 50m 2026.pdf"]]],
+[3,[["Risultati","X° Trofeo Primavera 2026.pdf"]]],
+[2,[["Risultati","2^ MEETING MASTER ALBATROS 2026.pdf"]]],
+[1,[["Risultati","Campionato Regionale Master 2026.pdf"]]],
+[0,[["Risultati","3° TROFEO CHRISTMAS SWIM 12.2025.pdf"]]]];
+function archivio(){
+ const ys=[...new Set(AR.map(x=>M[x[0]].d.slice(0,4)))].sort().reverse();
+ $("#app").innerHTML=`${back}<h1>Archivio meeting</h1><p class="sub">I PDF dei risultati ufficiali, divisi per anno. Contengono anche atleti di altre squadre.</p>`+ys.map((y,j)=>`<details class="box"${j==0?" open":""}><summary><b>${y}</b></summary>${AR.filter(x=>M[x[0]].d.slice(0,4)==y).sort((a,b)=>M[a[0]].d<M[b[0]].d?1:-1).map(x=>{const m=M[x[0]];return`<div class="ar"><b>${m.n}</b><br><small>${dt(m.d)} · vasca ${m.v} m</small><br>${x[1].map(f=>`<a class="back" href="pdf/${y}/${encodeURIComponent(f[1])}" target="_blank" rel="noopener">${f[0]} (PDF)</a>`).join(" · ")}${x[2]?`<a class="back" href="${x[2]}" target="_blank" rel="noopener">Risultati online</a>`:""}</div>`}).join("")}</details>`).join("");
+}
+
+let CS=new Set(),CV=25,CE="ALL",CEV=[];
+function confronta(){
+ const ids=A.map((a,i)=>i).filter(i=>R.some(r=>r[0]==i&&r[3]>0&&M[r[1]].v==CV));
+ CS=new Set([...CS].filter(i=>ids.includes(i)));
+ CEV=[...new Set(R.filter(r=>r[3]>0&&M[r[1]].v==CV).map(r=>r[2]))].sort(evSort);
+ if(CE!=="ALL"&&!CEV.includes(CE))CE="ALL";
+ $("#app").innerHTML=`${back}<h1>Confronta con</h1><p class="sub">Scegli due o più atleti della squadra, senza distinzione di età.</p>
+ ${vtabs(CV)}
+ <label class="fl" for="ce">Gara</label><select id="ce"><option value="ALL">Tutte le gare</option>${CEV.map(k=>`<option value="${k}"${k==CE?" selected":""}>${lab(k)}</option>`).join("")}</select>
+ <label class="fl" for="cq">Atleti</label><input id="cq" type="search" placeholder="Cerca un atleta…"><div id="pick" class="pick">${plist(ids,CS)}</div>
+ <p class="sub" id="cn" aria-live="polite"></p><button class="alt" id="cz">Azzera la scelta</button>
+ <div id="cres"></div>`;
+ document.querySelectorAll(".tabs [data-v]").forEach(b=>b.onclick=()=>{CV=+b.dataset.v;confronta()});
+ $("#ce").onchange=()=>{CE=$("#ce").value;cres()};
+ $("#cq").oninput=()=>filt($("#pick"),$("#cq").value);
+ $("#pick").onchange=e=>{const i=+e.target.value;e.target.checked?CS.add(i):CS.delete(i);cres()};
+ $("#cz").onclick=()=>{CS.clear();confronta()};
+ cres();
+}
+function cres(){
+ const el=$("#cres"),s=[...CS].sort((a,b)=>a-b);
+ $("#cn").textContent=s.length?"Atleti scelti: "+s.length:"Nessun atleta scelto";
+ if(s.length<2){el.innerHTML=`<p class="sub">Scegli almeno due atleti per vedere il confronto.</p>`;return}
+ if(CE==="ALL"){
+  const rows=CEV.filter(k=>s.filter(i=>bt(i,k,CV)).length>=2);
+  if(!rows.length){el.innerHTML=`<p class="sub">Questi atleti non hanno gare in comune in vasca ${CV} m.</p>`;return}
+  el.innerHTML=`<h2>Miglior tempo per gara</h2><div class="wrap"><table class="cmp"><tr><th>Gara</th>${s.map(i=>`<th>${A[i].n}</th>`).join("")}</tr>${rows.map(k=>{const v=s.map(i=>bt(i,k,CV)),m=Math.min(...v.filter(Boolean));return`<tr><td>${sh(k)}</td>${v.map(x=>x?(x==m?`<td class="pb">${fmt(x)} ★</td>`:`<td>${fmt(x)}<br><small>+${((x-m)/100).toFixed(2)}</small></td>`):`<td class="nb">–</td>`).join("")}</tr>`}).join("")}</table></div><small>★ = il migliore del gruppo. Sotto agli altri, il ritardo in secondi. Contano solo le gare fatte da almeno due degli atleti scelti.</small>`;
+ }else{
+  const rows=s.map(i=>({i,t:bt(i,CE,CV)})).filter(x=>x.t).sort((a,b)=>a.t-b.t),no=s.filter(i=>!bt(i,CE,CV));
+  if(rows.length<2){el.innerHTML=`<p class="sub">Servono almeno due atleti con un tempo in ${lab(CE)} (vasca ${CV} m).${no.length?" Senza tempo: "+no.map(i=>A[i].n).join(", ")+".":""}</p>`;return}
+  const m=rows[0].t;
+  el.innerHTML=`<h2>${lab(CE)}</h2>`+rows.map((x,j)=>`<div class="br"><div class="n">${A[x.i].n}</div><div class="bb"><span class="${j?"":"top"}" style="width:${(m/x.t*100).toFixed(1)}%"></span></div><div class="bt"><b>${fmt(x.t)}</b> ${j?`<small>+${((x.t-m)/100).toFixed(2)}</small>`:"★"}</div></div>`).join("")+`<small>Miglior tempo di ciascuno. La barra è più lunga per chi è più veloce. ★ = il migliore.${no.length?" Senza tempo: "+no.map(i=>A[i].n).join(", ")+".":""}</small><h2>Tutti i tempi</h2>`+rows.map(x=>`<div class="box"><b>${A[x.i].n}</b><br>${rr(x.i,CE,CV).sort((p,q)=>M[p[1]].d<M[q[1]].d?-1:1).map(r=>`${fmt(r[3])} <small>${ds(M[r[1]].d)}</small>`).join(" → ")}</div>`).join("");
+ }
+}
+
+let KS="M",KV=25;
+function classifica(){
+ const b={};
+ R.filter(r=>r[3]>0&&M[r[1]].v==KV&&D[r[0]]==KS).forEach(r=>{const o=b[r[2]];if(!o||r[3]<o[3]||(r[3]==o[3]&&M[r[1]].d<M[o[1]].d))b[r[2]]=r});
+ const sec=ORD.map(st=>{const ks=Object.keys(b).filter(k=>k.slice(0,2)==st).sort(evSort);if(!ks.length)return"";
+  return`<h2>${SN[st]}</h2><div class="wrap"><table class="cls"><tr><th>Gara</th><th>Tempo</th><th>Atleta</th></tr>${ks.map(k=>{const r=b[k];return`<tr><td>${k.slice(2)} m</td><td>${fmt(r[3])}</td><td><a class="back" href="#${A[r[0]].s}">${A[r[0]].n}</a><br><small>${ds(M[r[1]].d)} · ${M[r[1]].n}</small></td></tr>`}).join("")}</table></div>`}).join("");
+ $("#app").innerHTML=`${back}<h1>Classifica interna</h1><p class="sub">Migliori tempi di sempre della squadra, per stile, senza distinzione di età.</p>
+ <div class="tabs"><button class="${KS=="M"?"on":"alt"}" data-s="M">Uomini</button><button class="${KS=="F"?"on":"alt"}" data-s="F">Donne</button></div>${vtabs(KV)}
+ ${sec||`<p class="sub">Nessun tempo registrato per questa scelta.</p>`}
+ <p class="foot">Contano i tempi registrati in questa pagina (da dicembre 2025), solo gare individuali. A parità di tempo vale il più vecchio.</p>`;
+ document.querySelectorAll(".tabs [data-s]").forEach(x=>x.onclick=()=>{KS=x.dataset.s;classifica()});
+ document.querySelectorAll(".tabs [data-v]").forEach(x=>x.onclick=()=>{KV=+x.dataset.v;classifica()});
+}
+
+let CD="25",CT="";
+function pt(s){s=s.trim().replace(",",".");const m=s.match(/^(?:(\d{1,2}):)?(\d{1,2})(?:\.(\d{1,2}))?$/);if(!m)return null;const se=+m[2];if(m[1]&&se>59)return null;const c=(m[1]?+m[1]:0)*6000+se*100+ +((m[3]||"0").padEnd(2,"0"));return c>0?c:null}
+function convertitore(){
+ const to=CD=="25"?50:25;
+ $("#app").innerHTML=`${back}<h1>Convertitore 25 ↔ 50 m</h1><p class="sub">Stima del tempo che faresti nell’altra vasca.</p>
+ <div class="tabs"><button class="${CD=="25"?"on":"alt"}" data-d="25">Da 25 m a 50 m</button><button class="${CD=="50"?"on":"alt"}" data-d="50">Da 50 m a 25 m</button></div>
+ <label class="fl" for="ti">Tempo in vasca da ${CD} m</label><input id="ti" inputmode="decimal" autocomplete="off" placeholder="es. 1:05.23 oppure 29.80" value="${CT}">
+ <p class="err" id="er" aria-live="polite"></p>
+ <div class="box"><span class="sub">Tempo stimato in vasca da ${to} m</span><div class="cres" id="to" aria-live="polite">–</div></div>
+ <p class="foot">È una stima con la regola semplice di uso comune: circa +2% passando da 25 a 50 m (meno virate, più nuotata continua) e circa −2% al contrario. Non tiene conto di stile, distanza, virate e subacquea: il tempo reale può essere diverso, anche di più di un secondo sui 100 m.</p>`;
+ const calc=()=>{const v=$("#ti").value;CT=v;if(!v.trim()){$("#er").textContent="";$("#to").textContent="–";return}const c=pt(v);if(c==null){$("#er").textContent="Scrivi il tempo così: 1:05.23 oppure 29.80";$("#to").textContent="–";return}$("#er").textContent="";$("#to").textContent=fmt(Math.round(CD=="25"?c*1.02:c/1.02))};
+ document.querySelectorAll(".tabs [data-d]").forEach(b=>b.onclick=()=>{CD=b.dataset.d;convertitore()});
+ $("#ti").oninput=calc;calc();
+}
+
+let XS="all",XV="all",XP=new Set();
+const xids=()=>XS=="all"?A.map((a,i)=>i):[...XP];
+function xrows(){const ids=xids();return R.filter(r=>ids.includes(r[0])&&(XV=="all"||M[r[1]].v==+XV)).sort((a,b)=>A[a[0]].n.localeCompare(A[b[0]].n,"it")||(M[a[1]].d<M[b[1]].d?-1:M[a[1]].d>M[b[1]].d?1:0)||evSort(a[2],b[2]))}
+const csvq=v=>{v=String(v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function xcsv(rs,sep,quote){const H=["Atleta","Categoria","Data","Meeting","Vasca","Gara","Tempo","Secondi"],q=quote?csvq:String;return[H.map(q).join(sep)].concat(rs.map(r=>[A[r[0]].n,A[r[0]].c,M[r[1]].d,M[r[1]].n,M[r[1]].v,lab(r[2]),r[3]?fmt(r[3]):"NP",r[3]?(r[3]/100).toFixed(2).replace(".",","):""].map(q).join(sep))).join("\r\n")}
+function dl(name,txt){const b=new Blob(["\ufeff"+txt],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+function stampa(rs){let pa=$("#pa");if(!pa){pa=document.createElement("div");pa.id="pa";document.body.appendChild(pa)}
+ pa.innerHTML=`<h1>Master Valenzano – Risultati</h1><p>${XS=="all"?"Tutta la squadra":"Atleti scelti"} · vasca ${XV=="all"?"25 e 50 m":XV+" m"} · ${rs.length} risultati · stampato il ${new Date().toLocaleDateString("it-IT")}</p><table><tr><th>Atleta</th><th>Cat.</th><th>Data</th><th>Meeting</th><th>Vasca</th><th>Gara</th><th>Tempo</th></tr>${rs.map(r=>`<tr><td>${A[r[0]].n}</td><td>${A[r[0]].c}</td><td>${dt(M[r[1]].d)}</td><td>${M[r[1]].n}</td><td>${M[r[1]].v} m</td><td>${lab(r[2])}</td><td>${r[3]?fmt(r[3]):"non partito"}</td></tr>`).join("")}</table>`;
+ window.print()}
+function esporta(){
+ const ids=A.map((a,i)=>i).filter(i=>R.some(r=>r[0]==i));
+ $("#app").innerHTML=`${back}<h1>Esporta risultati</h1><p class="sub">Scarica i tempi registrati in questa pagina.</p>
+ <label class="fl" for="xv">Vasca</label><select id="xv"><option value="all">Tutte (25 e 50 m)</option><option value="25">Solo 25 m</option><option value="50">Solo 50 m</option></select>
+ <div class="rd"><label><input type="radio" name="xs" value="all"${XS=="all"?" checked":""}><span>Tutta la squadra</span></label><label><input type="radio" name="xs" value="sel"${XS=="sel"?" checked":""}><span>Solo gli atleti che scelgo</span></label></div>
+ <div id="xl" class="pick"${XS=="all"?" hidden":""}>${plist(ids,XP)}</div>
+ <p class="sub" id="xn" aria-live="polite"></p>
+ <button id="xc">Scarica CSV (Excel)</button><button id="xp">Salva come PDF</button><button id="xt" class="alt">Copia per Excel / Fogli</button>
+ <p class="sub" id="xm" aria-live="polite"></p>
+ <p class="foot">Il CSV si apre con Excel e con Fogli Google: usa il punto e virgola come separatore, e la colonna “Secondi” è comoda per i calcoli. Per il PDF si apre la finestra di stampa: scegli “Salva come PDF” al posto della stampante. “NP” = non partito.</p>`;
+ $("#xv").value=XV;
+ const upd=()=>{const n=xrows().length;$("#xn").textContent=XS=="sel"&&!XP.size?"Scegli almeno un atleta.":n+" risultati selezionati";$("#xm").textContent=""};
+ const need=()=>{const rs=xrows();if(!rs.length){$("#xm").textContent="Non c’è niente da esportare: cambia la scelta.";return null}return rs};
+ $("#xv").onchange=()=>{XV=$("#xv").value;upd()};
+ document.querySelectorAll("input[name=xs]").forEach(x=>x.onchange=()=>{XS=x.value;$("#xl").hidden=XS=="all";upd()});
+ $("#xl").onchange=e=>{const i=+e.target.value;e.target.checked?XP.add(i):XP.delete(i);upd()};
+ $("#xc").onclick=()=>{const rs=need();if(!rs)return;dl("master-valenzano-risultati.csv",xcsv(rs,";",true));$("#xm").textContent="CSV creato. Se il download non parte, usa “Copia per Excel / Fogli”."};
+ $("#xp").onclick=()=>{const rs=need();if(rs)stampa(rs)};
+ $("#xt").onclick=()=>{const rs=need();if(!rs)return;const t=xcsv(rs,"\t",false);const ok=()=>{$("#xm").textContent="Copiato: incollalo in Excel o in Fogli Google."},ko=()=>{$("#xm").textContent="Copia non riuscita: usa il CSV."};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,ko);else ko()};
+ upd();
+}
+
+const mb=$("#mb"),bk=$("#bk"),dr=$("#drawer");
+function closeMenu(){if(!document.body.classList.contains("mo"))return;document.body.classList.remove("mo");mb.setAttribute("aria-expanded","false");mb.focus()}
+function openMenu(){document.body.classList.add("mo");mb.setAttribute("aria-expanded","true");dr.querySelector("a").focus()}
+mb.onclick=()=>document.body.classList.contains("mo")?closeMenu():openMenu();
+bk.onclick=closeMenu;$("#mc").onclick=closeMenu;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+dr.addEventListener("click",e=>{if(e.target.closest("a")){document.body.classList.remove("mo");mb.setAttribute("aria-expanded","false")}});
+const RT={primati,archivio,confronta,classifica,convertitore,esporta};
+function route(){const h=location.hash.slice(1),i=A.findIndex(a=>a.s===h);SEL=null;document.body.classList.remove("mo");mb.setAttribute("aria-expanded","false");Object.prototype.hasOwnProperty.call(RT,h)?RT[h]():i>=0?detail(i):home();window.scrollTo(0,0)}
 document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest(".pl");if(l)PC=l.dataset.c});
 window.addEventListener("hashchange",route);route();
 </script></body></html>
