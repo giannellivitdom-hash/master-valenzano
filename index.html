@@ -9,9 +9,13 @@
 :root[data-theme="dark"]{--bg:#080f2e;--card:#101b47;--tx:#eaf0fb;--mu:#a9b8dc;--ac:#a7c7e3;--ln:#25367d;--ok:#4cd187;--hero1:#0405c1;--hero2:#16338f;--soft:#a7c7e3;--bt:#0a1440;color-scheme:dark}
 .hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:18px 16px 16px}
 .hero a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:14px;max-width:860px;margin:0 auto}
-.hero svg{width:54px;height:54px;flex:none}.hero svg *{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}.hero svg circle{fill:#fff;stroke:none}
+.hero .logo{width:64px;height:64px;border-radius:14px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .hero .t1{display:block;font-weight:300;letter-spacing:.14em;font-size:15px;line-height:1.1}.hero .t2{display:block;font-weight:800;letter-spacing:.06em;font-size:27px;line-height:1.1;text-transform:uppercase}
 .hero .t3{display:block;font-size:13px;color:var(--soft);margin-top:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1;min-width:96px}
+select{font:inherit;padding:12px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);width:100%;margin:6px 0 10px}
+.rec td:nth-child(2){font-weight:700}.rec .nb{color:var(--mu)}.pl{display:block;margin:10px 0;font-weight:600}
+.btnl{display:block;text-align:center;text-decoration:none;background:var(--ac);color:var(--bt,#fff);border-radius:12px;padding:14px;font-weight:700;margin:12px 0}
 .sr{position:absolute;left:-9999px}
 .box{border-top:3px solid var(--soft)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -32,10 +36,11 @@ tr.ev{cursor:pointer}tr.sel td{background:color-mix(in srgb,var(--ac) 14%,transp
 textarea{width:100%;min-height:210px;font:16px/1.4 system-ui,sans-serif;border-radius:10px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);padding:10px;margin-top:10px}
 .ini{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;font-weight:700}.at .ini{width:100%;aspect-ratio:4/5;font-size:44px}.head .ini{width:110px;aspect-ratio:4/5;border-radius:14px;font-size:38px;flex:none}
 svg{width:100%;height:auto}svg text{fill:var(--tx);font-size:11px}.foot{font-size:14px;color:var(--mu);margin:26px 0 12px}
-</style></head><body><header class="hero"><a href="#" aria-label="Master Valenzano – torna alla squadra"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30c6-5 10-5 16 0s10 5 16 0 10-5 16 0"/><path d="M6 44c6-5 10-5 16 0s10 5 16 0 10-5 16 0"/><circle cx="44" cy="14" r="6"/></svg><span><span class="t1">MASTER</span><span class="t2">Valenzano</span><span class="t3">Nuoto Master · risultati della squadra</span></span></a></header>
+</style></head><body><header class="hero"><a href="#" aria-label="Master Valenzano – torna alla squadra"><img class="logo" alt="" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFiNTAxMDAwMDFhMDMwMDAwMWYwNDAwMDA1ZDA0MDAwMGE2MDUwMDAwYzEwNzAwMDBlMjA5MDAwMDdkMGEwMDAwY2EwYTAwMDA3ZTBiMDAwMDZjMGQwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAyADIAwEiAAIRAQMRAf/EAIAAAQEAAgMBAAAAAAAAAAAAAAAHAQUCAwQGEAABAwEFBAUJBgYDAAAAAAABAgMRAAQFEiExIkFRYRNAcZHRFCMwMjNCgYKhEBVQcHLBUmNzsbLwkqLhEQACAQMACQQCAwAAAAAAAAABESEAMUEQQFFhcYGRofAgscHhMNFQcPH/2gAMAwEAAgADAAAAAZaKZ4gAAAAAAAAAAFSltSJaMAAAAAAAAAAAFSltSylowDAAAAAAAAAAMlSltSJaAMAAAAAAAABgyBUpZU8paAADGTA76Z5eWw9sP7/Dy9+/+91/Tn5T4ioy7YcWMvdwDIMAFSltSyloAAAH1ul+913Pd+b4bca7nofvcaHlj6Z8D9RwzPfBs9ZvuoO3AAYKlLallLQAAAPf08+rP1eo13V58+X6DycuzH0HzHox1Z1Ds6/bxDIABUpbUiWgAAA3e7+Y+m1vPHPh5enPn6fo9d2Yxns5cM6DVery7PrDsAAKlLallLQBhnAAb76qbvHyuHkjTx8qnuIo5LL6Ik4vT5jb9YZAAKlLakS0AAAAAAAAAAACpS2pEtAAAAAAAAAAAAqUtqRLQAAAAAAAAAAAKlLakS1UhLVSEtVIS1UhLVSEtzURLVSEtVIS1UhLVSEtVIS1UhLakH//2gAIAQEAAQUC/NIXpZWAnyW8RarKqzru67DaqvG6/JR1JvDit10pKKbcLZQtu9GrDaPIKve8kPJ6nYLyVZaULDbK8jsDdPrQy6ze7T6fuizPULns7VWgJDnULK0HXHbhNG6bQKYuJ5VfcjNPXE8ihdNoNNXCatTQac6izaFs0L7tFPXi899jN4PM0b7tFPWhx7qTTRcUllSlos6lLQ0pZ8lVS7KpAXZFJryRVKSUnqFh9qKcCUUoSpYBatVW2Mbxam1z0vULO2XFrutaQbscKnLC43Tl1urpu7VuULO+XPuw4XRCuoXf7e1W9DS1L86tTbFeQw9ZnBVktSXgQVNOtltX5of/2gAIAQMAAT8B/GAma6TurCJ5UuJy9EkHUVn/AA1Chu+FD9FH0UmhNGfRDsr4VB4V8KPocUV0nKsfKsf41//aAAgBAgABPwH8YetaWlISuRj0V7s8CeNKulI2m3Fpc1C8UyefKl291Ta0AYbQjJSYzI3qQN/+mruW4poF4QrPUQY3SOPorY8z7J73xOYMd40NFttsZXgoI3JCwo/CM/pSnbK+EpU4QpPquq2F/wDKAO+nD0et4kjgkBa+8EmmjKUQSZAzOpy38/QrKTIVBykgxpxIO6k2dhBkIbBAxTAyB0PIUtTTkJVhVOgMH/TTSWG80BtPMAf3oehtOAL2nAglKREe7JnPSCY7qSpBjzwk8tmN3Ydke9OpFN2hv1ulGRPE6p4nM5JJmgtCcAU7oMsJWScScvhAmNKaEJT2Dlu4ehdsaXF41SRhw4ZIBznODmORyoXT/MyiDAgnUazp2gnnS7tKxtOzAwjYjLCpPHXan9qVdImUrjOcMSBkRuUMs55UndOfH8Z//9oACAEBAAY/AvzSAQ3P6UgfU50QBhc7lf8AtYFfA8RRUThQMuZNBQViQcuYPUxiyTOcaxQcs+YjTWRxH2BSTBGlYTsuJ+h4jkaLL+znKVag10be1nJPZ1SPWQdU+FYsQSo654D4VtOT88/41isyzG7XLlnqKwWhI7YlPiKltzuUFDxqXHO8hI8aXgzRiOHs6ilKjAJzNS04FdviMq9me8eNbcNjvP08ajpji+X+1bEODuP18a9me8eNS84E9niaUlJkA5HqWwop7K1SflracMcBkPp9my4Y4HMfWtUj5a21lXb1IJTqa6ONqYjnXRgbUkd3OoG7WcojjQzTB97EMM8J41JKNJ9cZijKkSNRjTNDNG0AQCtIOelEHIjXqKfm/wATQf3rCUfPov8A6ifmp8qJSXHFJTAnIKlW8b4HfSnEbaXESUkRigjHpvnaoqSFIGMSkmQcjpkDl+9Nf0kfvTvmjOI7Uq48KaxpWfNt6KA3cI/enMWuI9RSlJgqMTSsLiFluSUJVmPhUFaYwdIVEmEg0goWHEqVCSg+9UF5K3APUxSqmdoedxATOWCfCltFwgoSTmpUECkKU+2nGkEYidKIxYoPraz1Fr9Qp7o2gHFYklzFP0oYVpnoEwlWaV5nKmluIQ050maUGRhgiYFKfLwS1KlY0q2s6sefvO6nPPFrTmP2raFpn+JB8KYwoZX5pM9JqMhRSdRw/NH/2gAIAQEBAT8h/tJoaAGQDU2CqCGDsB74gevKj4O/Bth5FDWJkA7hDEbaOxozCwGoIO3UwIJkgODDJCrC/YmEOcdoziYo0SgWyGDUBZUX7xmHK6NRORJqlpORwfYqg06ImQNgByZudUPQauW3ng7rHvRxvsxgyO+eNGaDdPtIagFJJATz8hiDS43MN+08dGUwDjvD5VL8gY7c+VCgxIA1KLzu1GK5zAFBNzFHBJ2R6M7BRpO4FFLi4ztQp+/Ps71eHGdqFDSVvIR1ooobJnmodjUVzmAuAbiNSLPj6DxFjzFABHfCD7IVFeASR89Ed4BJlyogIb4Afdiij42gcBYdNSBkzoMgb7mKHAl2aF5tFScCgwA3coxRyKWLAAXEjAAogZ7gLIlsEwU8VfBIAKSWQBZoiArbEIuE70EmgkAAnAkXoAZIIA3BFxqPYUyH2IkGoChdEbnCgcp4CiDYJlBEAIBMAkTApcDLLwkpE2Ji6vE30EhAeeN4wU0BkiIhLkZ8WrHFEUEIKgXS1GH5iQT4TQobDEVywvHGh3MJFG7FyQT3oQ+UyDxhEq+6aYMecwDYH9CgZLgZFEQY3rUeRrsCtxBimJ2sYsAhIw1FHPA4EKJkHI1EwDmBUEzgQJwTJFgd71EjmJNCWWEf3RwYMlBBwQ9j34oGcICJB4EGZWd1EgttYIAp3j702AAmZAxOJID3yag/wEQZYE0gZqLMcj/aP//aAAwDAQECAQMBAAAQ88888+888999r/8A/wD3/wD/AP8A/wD/AP6eQ848148w465YQU4w4wwwwwxwyQQQYzrwYEwQwwQwSRXhvSSjRQwX3f72LabVv/8A+v7/AP8AF92Slf8A/wCo8/f8hVyCV/8A/q//AH3333/333/+v/333333333v+uNMOM+vteNPPMPLPLLOPPLPLHOL/9oACAEDAQE/EP5ggEjGM1vAblBQ3O36NI2H4uAKlv8ACuZYSKl4Aq4/hDw/un5NAFmKbdn8TrL91PidEmfcquP4QhDa3oIfauH+Zdf/2gAIAQIBAT8Qp06dOnTp0/QNL0P0PXz6DfSwQRDkS7ZVCKDIbibEp4UBoQo0huR5sHwXpGhaDQ84AQ2iQDi0ZYW3RU5lQK7qklqTBwRQAsWTLeZpfgFLQl4CfIJkxFLlR+xCIzQxH3m8Dh1FXankMUTRBYNjj0CjpNGDKIFMcbCedrSW28Jdk4ivM2oFAIey2Poehemw0LIMY4R6FF4+WynkHxIMMAxlJJnMY/jX63oegV//2gAIAQEBAT8Q/tL3nws4Tlc6lQjxnsijdanwnzjKKKPxoUzIACGTugLo8ZiCJAnYAOEwRqYUNARxIkEgeGx6wYcBv44YFehXn3oHxgixEGoqn4S+UKDQkhiYhAewiGaT9LwqZxkIUdNTfcsuD+4dxTmLYmi4OfE9v1SgdB3BlXbyfcnqqbsiDcnCu8xxXG5yrtBIAWXYDs1Es9cShmWcjNcIy/eijmbesqFQcofd3fTyFNc48IXd3bRFVUjl4V0i0GnviUMi6k41JlpmHrNQ/A8N7ChRe9nzvcGgcFvZ8r2BT8Dw3sKeYCw6MrlakE8QIFoyQEA3qRkGEIQhihAs2omGICRcSRDS1SAotlH45R5i9TAqwpYgiYwEgpbTt8cJwxSVuOYCHBTUFLrWDks6GxOpFkQbQdRB1gp5OIZ6bpCu9VxgAgcWbZnauYWOpr8hK6CeJkDKrfpkGLC3i6RpmZTWQ5hAmSVc6ioKRxAQnOy2V2zfAfTwYUoebSx91gt5HRnKzo0byO283n/SuxUCQCwCnub6toj5ij/ilFroIogjYOzOyTB1E6AA4koZr6OqOavhW317FiHeOKvleCKY70HzY+gz3ZClrL/eojUkxIQB0EHnhwNSdEJMtY8bCCNWX9VLStC0r0L0/wD/2Q=="><span><span class="t1">MASTER</span><span class="t2">Valenzano</span><span class="t3">Nuoto Master · risultati della squadra</span></span></a></header>
 <div id="app"></div>
 <script src="dati.js"></script>
 <script src="foto.js" onerror="void 0"></script>
+<script src="primati.js" onerror="void 0"></script>
 <script>
 const PH=(typeof P!=="undefined")?P:{};
 const ini=n=>n.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase();
@@ -56,6 +61,7 @@ function summary(mi){const m=M[mi],L=["🏊 *Master Valenzano* – "+m.n,dt(m.d)
 function home(){const m=M.length-1;
  $("#app").innerHTML=`<h1 class="sr">Master Valenzano</h1><p class="sub" style="margin-top:4px">Risultati e andamento dei tempi della squadra</p>
  <div class="box"><b>Ultimo meeting</b><br>${M[m].n}<br><small>${dt(M[m].d)} · vasca ${M[m].v} m</small><br><button id="wa">Riepilogo per WhatsApp</button><div id="wab"></div></div>
+ <a class="btnl" href="#primati">🏆 Primati italiani Master</a>
  <input id="q" type="search" placeholder="Cerca un atleta…" aria-label="Cerca un atleta"><div id="grid" class="grid"></div>
  <p class="foot">Lo storico comprende i meeting da dicembre 2025 a dicembre 2026 (staffette e squalifiche non incluse), quindi il “miglior tempo” potrebbe non essere quello assoluto. Le foto vengono dai cartellini federali. Se vuoi toglierla o correggere un dato, scrivi all’amministratore. “Miglior tempo” indica il migliore tra i risultati registrati in questa pagina.</p>`;
  const g=()=>{const q=$("#q").value.trim().toLowerCase();$("#grid").innerHTML=A.map((a,i)=>a.n.toLowerCase().includes(q)?`<a class="at" href="#${a.s}">${av(a)}<div>${a.n}<small>${a.c}</small></div></a>`:"").join("")};
@@ -79,6 +85,7 @@ function detail(i){const a=A[i],mine=R.filter(r=>r[0]==i);
  const hist=M.map((m,mi)=>[m,mine.filter(r=>r[1]==mi)]).filter(x=>x[1].length).reverse().map(([m,l])=>`<div class="box"><b>${m.n}</b><br><small>${dt(m.d)} · vasca ${m.v} m</small><br>${l.sort((x,y)=>evSort(x[2],y[2])).map(r=>`${lab(r[2])}: <b>${r[3]?fmt(r[3]):"non partito"}</b>`).join("<br>")}</div>`).join("");
  $("#app").innerHTML=`<p><a class="back" href="#">← Tutta la squadra</a></p>
  <div class="head">${av(a)}<div><h1>${a.n}</h1><span class="sub">Categoria ${a.c}</span></div></div>
+ <a class="pl" data-c="${a.c}" href="#primati">🏆 Primati italiani della categoria ${a.c}</a>
  ${vs.length>1?vs.map(v=>`<button class="${v==V?"on":"alt"}" data-v="${v}">Vasca ${v} m</button>`).join(""):`<small>Vasca ${V} m</small>`}
  ${ev.length?`<h2>Miglior tempo per gara</h2><div class="wrap"><table><tr><th>Gara</th><th>Miglior tempo</th><th>Ultimo</th></tr>${body}</table></div><small>Tocca una gara per vedere il grafico.</small>
  <div class="box"><b>${SEL?lab(SEL):""}</b>${chart(pts)}</div>`:`<p class="sub">Nessun tempo registrato per ora.</p>`}
@@ -86,6 +93,42 @@ function detail(i){const a=A[i],mine=R.filter(r=>r[0]==i);
  <h2>Risultati per meeting</h2>${hist}`;
  document.querySelectorAll("tr.ev").forEach(t=>t.onclick=()=>{SEL=t.dataset.k;detail(i)});
  document.querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>{V=+b.dataset.v;SEL=null;detail(i)})}
-function route(){const h=location.hash.slice(1),i=A.findIndex(a=>a.s===h);SEL=null;i>=0?detail(i):home();window.scrollTo(0,0)}
+
+const EVL=["50 stile libero","100 stile libero","200 stile libero","400 stile libero","800 stile libero","1500 stile libero","50 dorso","100 dorso","200 dorso","50 farfalla","100 farfalla","200 farfalla","50 rana","100 rana","200 rana","100 misti","200 misti","400 misti"];
+let PG="U",PV="25",PC="M30",PR_REL="4x50 SL Maschi",PT="i";
+const pd=d=>/^\d{4}-\d\d-\d\d$/.test(d)?dt(d):d;
+function primati(){
+ if(typeof PR==="undefined"){$("#app").innerHTML=`<p><a class="back" href="#">← Tutta la squadra</a></p><p class="sub">I dati dei primati non sono disponibili.</p>`;return}
+ const cats=Object.keys(PR.U),rels=Object.keys(PR.R);
+ let body="";
+ if(PT==="i"){
+  const L=PR[PG][PC][PV];
+  body=`<select id="pc" aria-label="Categoria">${cats.map(c=>`<option${c==PC?" selected":""}>${c}</option>`).join("")}</select>
+  <div class="wrap"><table class="rec"><tr><th>Gara</th><th>Tempo</th><th>Primatista</th></tr>${L.map((r,i)=>{const e=EVL[i];
+   if(!r)return`<tr><td>${e}</td><td colspan="2" class="nb">nessun primato</td></tr>`;
+   if(r[0]===null)return`<tr><td>${e}</td><td class="nb">—</td><td class="nb"><small>nessun primato ancora<br>tempo base ${fmt(r[1])}</small></td></tr>`;
+   return`<tr><td>${e}</td><td>${fmt(r[1])}</td><td>${r[0]}<br><small>${pd(r[2])}${r[3]?" ⚠":""}</small></td></tr>`}).join("")}</table></div>`;
+ }else{
+  const L=PR.R[PR_REL][PV];
+  body=`<select id="pr" aria-label="Staffetta">${rels.map(c=>`<option${c==PR_REL?" selected":""}>${c.replace("Mistaffetta","Mista")}</option>`).join("")}</select>
+  <p class="sub"><small>Le fasce (80-99, 100-119…) sono la somma delle età dei quattro staffettisti.</small></p>
+  <div class="wrap"><table class="rec"><tr><th>Somma età</th><th>Tempo</th><th>Squadra</th></tr>${L.map(r=>{const x=r[1];
+   if(!x)return`<tr><td>${r[0]}</td><td colspan="2" class="nb">nessun primato</td></tr>`;
+   if(x[0]===null)return`<tr><td>${r[0]}</td><td class="nb">—</td><td class="nb"><small>nessun primato ancora<br>tempo base ${fmt(x[1])}</small></td></tr>`;
+   return`<tr><td>${r[0]}</td><td>${fmt(x[1])}</td><td>${x[0]}<br><small>${pd(x[2])}</small></td></tr>`}).join("")}</table></div>`;
+ }
+ $("#app").innerHTML=`<p><a class="back" href="#">← Tutta la squadra</a></p><h1>Primati italiani Master</h1>
+ <p class="sub">Aggiornati al 1 dicembre 2026 · fonte: FIN, Settore Master</p>
+ <div class="tabs"><button class="${PT=="i"&&PG=="U"?"on":"alt"}" data-g="U">Uomini</button><button class="${PT=="i"&&PG=="D"?"on":"alt"}" data-g="D">Donne</button><button class="${PT=="s"?"on":"alt"}" data-g="S">Staffette</button></div>
+ <div class="tabs"><button class="${PV=="25"?"on":"alt"}" data-v="25">Vasca 25 m</button><button class="${PV=="50"?"on":"alt"}" data-v="50">Vasca 50 m</button></div>
+ ${body}
+ <p class="foot">Dati copiati dai PDF ufficiali della FIN. Dove compare ⚠ la data pubblicata sembra un refuso: il dato va verificato sul documento originale. I “tempi base” sono i limiti fissati dal 1 ottobre 2026 per le categorie senza primato.</p>`;
+ document.querySelectorAll(".tabs [data-g]").forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(g=="S")PT="s";else{PT="i";PG=g}primati()});
+ document.querySelectorAll(".tabs [data-v]").forEach(b=>b.onclick=()=>{PV=b.dataset.v;primati()});
+ const sc=$("#pc");if(sc)sc.onchange=()=>{PC=sc.value;primati()};
+ const sr=$("#pr");if(sr)sr.onchange=()=>{PR_REL=sr.value.replace(" Mista"," Mistaffetta");primati()};
+}
+function route(){const h=location.hash.slice(1),i=A.findIndex(a=>a.s===h);SEL=null;h==="primati"?primati():i>=0?detail(i):home();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest(".pl");if(l)PC=l.dataset.c});
 window.addEventListener("hashchange",route);route();
 </script></body></html>
