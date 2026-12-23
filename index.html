@@ -63,6 +63,7 @@ details.box summary{cursor:pointer;font-size:20px}details.box .ar{padding:10px 0
 <div class="bk" id="bk"></div>
 <nav class="drawer" id="drawer" aria-label="Menu principale"><div class="dh"><b>Menu</b><button id="mc" class="alt" aria-label="Chiudi il menu">✕</button></div>
 <a href="#"><span aria-hidden="true">🏠</span><span><b>Squadra</b><small>Schede degli atleti</small></span></a>
+<a href="prenota.html"><span aria-hidden="true">✍️</span><span><b>Prenota gare</b><small>Prossimo meeting</small></span></a>
 <a href="#archivio"><span aria-hidden="true">📁</span><span><b>Archivio meeting</b><small>PDF dei risultati, per anno</small></span></a>
 <a href="#confronta"><span aria-hidden="true">👥</span><span><b>Confronta con</b><small>Tempi di due o più atleti</small></span></a>
 <a href="#classifica"><span aria-hidden="true">🏅</span><span><b>Classifica interna</b><small>Migliori tempi di sempre</small></span></a>
@@ -88,7 +89,7 @@ function summary(mi){const m=M[mi],L=["🏊 *Master Valenzano* – "+m.n,dt(m.d)
  L.push("• "+a.n+": "+rs.map(r=>{const pv=R.filter(x=>x[0]==i&&x[2]==r[2]&&x[3]>0&&M[x[1]].v==m.v&&M[x[1]].d<m.d).map(x=>x[3]);const b=pv.length?Math.min(...pv):0;
  return sh(r[2])+" "+fmt(r[3])+(b&&r[3]<b?" 🔥 (-"+((b-r[3])/100).toFixed(2)+")":"")}).join(" · "))});
  L.push("","Schede e grafici: "+location.href.split("#")[0]);return L.join("\n")}
-function home(){const m=M.length-1;
+function home(){const m=R.reduce((b,r)=>M[r[1]].d>M[b].d?r[1]:b,R[0][1]);
  $("#app").innerHTML=`<h1 class="sr">Master Valenzano</h1><p class="sub" style="margin-top:4px">Risultati e andamento dei tempi della squadra</p>
  <div class="box"><b>Ultimo meeting</b><br>${M[m].n}<br><small>${dt(M[m].d)} · vasca ${M[m].v} m</small><br><button id="wa">Riepilogo per WhatsApp</button><div id="wab"></div></div>
  <a class="btnl" href="#primati">🏆 Primati italiani Master</a>
