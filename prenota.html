@@ -30,7 +30,7 @@ table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--ln);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="dati.js"></script>
 <script>
-const API="";
+const API="https://script.google.com/macros/s/AKfycbz3SVjMh7FujUfkQVukazecmgZveBSDCgOiLcO3YpQigl_eHR7nhFZ8ThtBunw8zYLrkg/exec";;
 const $=i=>document.getElementById(i);let code='',m,db={},dr=[],me='',msg='',busy=false,arm=false,last=0;
 const call=async o=>{const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,code})});const j=await r.json();if(j.errore)throw Error(j.errore);return j};
 const load=async()=>{const j=await call({azione:'leggi'});m=j.meeting;db=j.scelte};
