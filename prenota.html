@@ -75,3 +75,12 @@ $('pdf').onclick=()=>{if(!window.jspdf){$('err').textContent='PDF non disponibil
 $('wa').onclick=async()=>{const text=resoconto().join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('wa').textContent='Copiato ✓'}}catch(e){}};
 $('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows()].map(r=>r.map(v=>'"'+v+'"').join(';')).join('\n')],{type:'text/csv'}));a.download='prenotazioni-'+m.id+'.csv';a.click()};
 </script></html>
+<script>
+(()=>{const a=document.createElement('a');a.textContent='📄 Apri locandina';a.target='_blank';a.rel='noopener';
+a.style.cssText='display:none;margin-top:8px;padding:10px 14px;border:2px solid currentColor;border-radius:8px;color:inherit;font-weight:700;text-decoration:none';
+document.getElementById('info').after(a);
+const prima=draw;
+draw=function(){prima();a.style.display='none';const id=m.id,u='pdf/locandine/'+id+'.pdf';
+fetch(u,{method:'HEAD'}).then(r=>{if(r.ok&&m.id===id){a.href=u;a.style.display='inline-block'}}).catch(()=>{})};
+})();
+</script>
