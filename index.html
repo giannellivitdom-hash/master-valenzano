@@ -180,10 +180,10 @@ const plist=(ids,sel)=>ids.map(i=>`<label><input type="checkbox" value="${i}"${s
 const back=`<p><a class="back" href="#">← Tutta la squadra</a></p>`;
 const filt=(box,q)=>{box.querySelectorAll("label").forEach(l=>{l.style.display=l.textContent.toLowerCase().includes(q.toLowerCase())?"":"none"})};
 
-const AR=[[7,[["Classifica società","ClassificaSocietàMaster_261130_222234.pdf"],["Risultati mattina","RISULTATI-trofeo-A.-Rondinone_MATTINA.pdf"],["Risultati pomeriggio","RISULTATI-trofeo-A.-Rondinone_POMERIGGIO.pdf"],["Risultati con parziali","RISULTATI-trofeo-A.-Rondinone_con-parziali.pdf"]]],
+const AR=[[9, [["Risultati", "2° TROFEO CHRISTMAS SWIM 2024.pdf"]]], [10, [["Risultati", "1 TROFEO NAZIONALE MASTER A. RONDINONE 2025.pdf", "2025"]]], [11, [["Risultati", "CAMPIONATO REGIONALE NUOTO MASTER puglia 2025.pdf"]]], [12, [["Risultati", "1 MEETING MASTER ALBATROS SPORTING CLUB 2025.pdf"]]], [13, [["Risultati", "9° Trofeo Primavera 2025.pdf"]]], [14, [["Risultati", "13 TROFEO PAOLO PINTO 50m 2025.pdf"]]], [15, [["Risultati", "7^ TROFEO MASTER OTRE_ 2025.pdf"]]], [16, [["Risultati", "12^ TROFEO ESTIVO PUGLIESE MASTER 50m 2025.pdf"]]], [17, [["Risultati", "VIII TROFEO NAZIONALE MASTER DONATO PARADISO 50m 2025.pdf"]]],[7,[["Classifica società","ClassificaSocietàMaster_261130_222234.pdf"],["Risultati mattina","RISULTATI-trofeo-A.-Rondinone_MATTINA.pdf"],["Risultati pomeriggio","RISULTATI-trofeo-A.-Rondinone_POMERIGGIO.pdf"],["Risultati con parziali","RISULTATI-trofeo-A.-Rondinone_con-parziali.pdf"]]],
 [8,[],"https://winter-swim-risultati.vercel.app"],
 [6,[["Risultati","13° Trofeo estivo 2026.pdf"]]],
-[5,[["Risultati","8^ TROFEO MASTER OTRE' 2026.pdf"]]],
+[5,[["Risultati","8^ TROFEO MASTER OTRE_ 2026.pdf"]]],
 [4,[["Risultati","14^ Trofeo PAOLO PINTO 50m 2026.pdf"]]],
 [3,[["Risultati","X° Trofeo Primavera 2026.pdf"]]],
 [2,[["Risultati","2^ MEETING MASTER ALBATROS 2026.pdf"]]],
@@ -191,7 +191,7 @@ const AR=[[7,[["Classifica società","ClassificaSocietàMaster_261130_222234.pdf
 [0,[["Risultati","3° TROFEO CHRISTMAS SWIM 12.2025.pdf"]]]];
 function archivio(){
  const ys=[...new Set(AR.map(x=>M[x[0]].d.slice(0,4)))].sort().reverse();
- $("#app").innerHTML=`${back}<h1>Archivio meeting</h1><p class="sub">I PDF dei risultati ufficiali, divisi per anno. Contengono anche atleti di altre squadre.</p>`+ys.map((y,j)=>`<details class="box"${j==0?" open":""}><summary><b>${y}</b></summary>${AR.filter(x=>M[x[0]].d.slice(0,4)==y).sort((a,b)=>M[a[0]].d<M[b[0]].d?1:-1).map(x=>{const m=M[x[0]];return`<div class="ar"><b>${m.n}</b><br><small>${dt(m.d)} · vasca ${m.v} m</small><br>${x[1].map(f=>`<a class="back" href="pdf/${y}/${encodeURIComponent(f[1])}" target="_blank" rel="noopener">${f[0]} (PDF)</a>`).join(" · ")}${x[2]?`<a class="back" href="${x[2]}" target="_blank" rel="noopener">Risultati online</a>`:""}</div>`}).join("")}</details>`).join("");
+ $("#app").innerHTML=`${back}<h1>Archivio meeting</h1><p class="sub">I PDF dei risultati ufficiali, divisi per anno. Contengono anche atleti di altre squadre.</p>`+ys.map((y,j)=>`<details class="box"${j==0?" open":""}><summary><b>${y}</b></summary>${AR.filter(x=>M[x[0]].d.slice(0,4)==y).sort((a,b)=>M[a[0]].d<M[b[0]].d?1:-1).map(x=>{const m=M[x[0]];return`<div class="ar"><b>${m.n}</b><br><small>${dt(m.d)} · vasca ${m.v} m</small><br>${x[1].map(f=>`<a class="back" href="pdf/${f[2]||y}/${encodeURIComponent(f[1])}" target="_blank" rel="noopener">${f[0]} (PDF)</a>`).join(" · ")}${x[2]?`<a class="back" href="${x[2]}" target="_blank" rel="noopener">Risultati online</a>`:""}</div>`}).join("")}</details>`).join("");
 }
 
 let CS=new Set(),CV=25,CE="ALL",CEV=[];
