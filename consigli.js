@@ -43,7 +43,7 @@ $('who').after(pref);$('list').before(auto,info);
 let chiave='';const base=draw;
 draw=function(){base();
  const k=me+'|'+(m&&m.id);if(k!==chiave){chiave=k;prima=null;nota=''}
- if(me&&!chi){chi=true;call({azione:'leggi'}).then(j=>{P=j.preferite||null;draw()}).catch(()=>{chi=false})}
+ P=window.PREF||null;
  pref.hidden=auto.hidden=info.hidden=!me||!P;if(pref.hidden)return;
  auto.disabled=m.chiusa;auto.textContent=prima?'Annulla scelta automatica':'Scegli per me';info.textContent=nota;
  const f=F();$('list').querySelectorAll('.r b').forEach(b=>{if(f.has(b.textContent))b.textContent='★ '+b.textContent})};
