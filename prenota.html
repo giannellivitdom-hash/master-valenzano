@@ -33,7 +33,7 @@ table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--ln);
 const API="https://script.google.com/macros/s/AKfycbz3SVjMh7FujUfkQVukazecmgZveBSDCgOiLcO3YpQigl_eHR7nhFZ8ThtBunw8zYLrkg/exec";;
 const $=i=>document.getElementById(i);let code='',L=[],S={},m,me='',msg='',busy=false,arm=false,last=0;const bozze={};
 const call=async o=>{const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,code})});const j=await r.json();if(j.errore)throw Error(j.errore);return j};
-const load=async()=>{const j=await call({azione:'leggi'});if(!j.meetings)throw Error('Il Foglio va aggiornato.');L=j.meetings;S=j.scelte;m=L.find(x=>m&&x.id===m.id)||L[0]};
+const load=async()=>{const j=await call({azione:'leggi'});if(!j.meetings)throw Error('Il Foglio va aggiornato.');L=j.meetings;S=j.scelte;window.PREF=j.preferite||{};m=L.find(x=>m&&x.id===m.id)||L[0]};
 const fail=e=>{$('err').textContent=e instanceof TypeError?'Connessione non riuscita. Riprova.':e.message};
 const isS=x=>x.startsWith('Staffette');
 const salvate=(x=m)=>S[x.id][me]||[];
