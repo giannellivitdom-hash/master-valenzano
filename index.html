@@ -239,7 +239,7 @@ function classifica(){
  $("#app").innerHTML=`${back}<h1>Classifica interna</h1><p class="sub">Migliori tempi di sempre della squadra, per stile, senza distinzione di età.</p>
  <div class="tabs"><button class="${KS=="M"?"on":"alt"}" data-s="M">Uomini</button><button class="${KS=="F"?"on":"alt"}" data-s="F">Donne</button></div>${vtabs(KV)}
  ${sec||`<p class="sub">Nessun tempo registrato per questa scelta.</p>`}
- <p class="foot">Contano i tempi registrati in questa pagina (da dicembre 2025), solo gare individuali. A parità di tempo vale il più vecchio.</p>`;
+ <p class="foot">Contano i tempi registrati in questa pagina (da dicembre 2024), solo gare individuali. A parità di tempo vale il più vecchio.</p>`;
  document.querySelectorAll(".tabs [data-s]").forEach(x=>x.onclick=()=>{KS=x.dataset.s;classifica()});
  document.querySelectorAll(".tabs [data-v]").forEach(x=>x.onclick=()=>{KV=+x.dataset.v;classifica()});
 }
