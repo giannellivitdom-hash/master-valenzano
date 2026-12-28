@@ -94,7 +94,7 @@ function home(){const m=R.reduce((b,r)=>M[r[1]].d>M[b].d?r[1]:b,R[0][1]);
  <div class="box"><b>Ultimo meeting</b><br>${M[m].n}<br><small>${dt(M[m].d)} · vasca ${M[m].v} m</small><br><button id="wa">Riepilogo per WhatsApp</button><div id="wab"></div></div>
  <a class="btnl" href="#primati">🏆 Primati italiani Master</a>
  <input id="q" type="search" placeholder="Cerca un atleta…" aria-label="Cerca un atleta"><div id="grid" class="grid"></div>
- <p class="foot">Lo storico comprende i meeting da dicembre 2025 a dicembre 2026 (staffette e squalifiche non incluse), quindi il “miglior tempo” potrebbe non essere quello assoluto. Se vuoi correggere un dato, scrivi all’amministratore. “Miglior tempo” e “PB” indicano il migliore tra i risultati registrati in questa pagina.</p>`;
+ <p class="foot">Lo storico comprende i meeting da dicembre 2024 a dicembre 2026 (staffette e squalifiche non incluse), quindi il “miglior tempo” potrebbe non essere quello assoluto. Se vuoi correggere un dato, scrivi all’amministratore. “Miglior tempo” e “PB” indicano il migliore tra i risultati registrati in questa pagina.</p>`;
  const g=()=>{const q=$("#q").value.trim().toLowerCase();$("#grid").innerHTML=A.map((a,i)=>a.n.toLowerCase().includes(q)?`<a class="at" href="#${a.s}">${av(a)}<span><b>${a.n}</b><small>${a.c}</small></span></a>`:"").join("")};
  g();$("#q").oninput=g;
  $("#wa").onclick=()=>{const t=summary(m);$("#wab").innerHTML=`<textarea id="wt" readonly></textarea><button id="cp">Copia il testo</button>`;const x=$("#wt");x.value=t;x.focus();x.select();
