@@ -7,4 +7,29 @@ add('meta',{name:'theme-color',content:'#0405c1'});
 add('meta',{name:'mobile-web-app-capable',content:'yes'});
 add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});
 add('meta',{name:'apple-mobile-web-app-title',content:'Master Valenzano'});
+
+// Riquadro "Installa": in basso, non blocca la pagina, "No, grazie" lo chiude per sempre.
+const KEY='pwa-no';
+const letto=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+const ricorda=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone||letto())return;
+let box=null,evento=null;
+const chiudi=()=>{if(box){box.remove();box=null}};
+function mostra(testo,installa){
+ chiudi();
+ box=document.createElement('aside');box.setAttribute('aria-label','Installa l’app');
+ box.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;z-index:5;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-left:5px solid var(--ac);border-radius:12px;padding:12px 14px;box-shadow:0 6px 24px rgba(5,10,80,.22)';
+ const p=document.createElement('p');p.textContent=testo;p.style.cssText='margin:0 0 8px;line-height:1.4';
+ const riga=document.createElement('div');riga.style.cssText='display:flex;gap:10px;justify-content:flex-end';
+ const tasto=(t,pieno,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;
+  b.style.cssText='font:inherit;font-weight:700;margin:0;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ac);cursor:pointer;background:'+(pieno?'var(--ac)':'transparent')+';color:'+(pieno?'var(--card)':'var(--ac)');riga.append(b)};
+ tasto(installa?'No, grazie':'Ho capito',false,()=>{ricorda();chiudi()});
+ if(installa)tasto('Installa',true,installa);
+ box.append(p,riga);document.body.append(box)}
+// Android / Chrome
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();evento=e;
+ mostra('Metti Master Valenzano tra le app del telefono.',async()=>{chiudi();if(!evento)return;evento.prompt();const r=await evento.userChoice;if(r.outcome!=='accepted')ricorda();evento=null})});
+addEventListener('appinstalled',()=>{ricorda();chiudi()});
+// iPhone / iPad: l'installazione si fa solo a mano
+if(/iPhone|iPad|iPod/.test(navigator.userAgent))setTimeout(()=>mostra('Per avere Master Valenzano tra le app: tocca Condividi, poi “Aggiungi a Home”. Se non trovi la voce, apri il sito in Safari.'),2500);
 })();
