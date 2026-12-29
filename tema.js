@@ -1,4 +1,4 @@
-// Tasti A−, A+ e sole/luna: in fondo al menu (o in fondo alla pagina di prenotazione). La scelta resta sul telefono.
+// Tasti A−, A+ e sole/luna: in fondo al menu (la pagina di prenotazione non li mostra ma usa la stessa scelta). La scelta resta sul telefono.
 (()=>{
 const R=document.documentElement,PASSI=[.9,1,1.15,1.3];
 const leggi=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -22,8 +22,8 @@ function barra(){
  tasto('','Tema',()=>{tema=scuro()?'light':'dark';R.dataset.theme=tema;scrivi('tema',tema)});
  return d}
 addEventListener('DOMContentLoaded',()=>{
- // con il menu: in fondo al menu; senza menu (prenotazioni): in fondo alla pagina
- const menu=document.querySelector('.drawer'),dove=menu||document.querySelector('main');
- if(dove){const d=barra();d.style.justifyContent=menu?'flex-start':'center';d.style.padding='16px 16px 8px';dove.append(d)}
+ // tasti solo nel menu a tendina; le altre pagine usano la scelta salvata
+ const menu=document.querySelector('.drawer');
+ if(menu){const d=barra();d.style.justifyContent='flex-start';d.style.padding='16px 16px 8px';menu.append(d)}
  aggiorna()});
 })();
