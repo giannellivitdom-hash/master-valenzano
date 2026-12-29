@@ -1,5 +1,5 @@
 (()=>{
-const SOGLIE=d=>d<=50?30:d<=100?40:50; // minuti di recupero dopo un 50, un 100, 200 e oltre
+const SOGLIE=d=>d<=50?50:d<=100?90:d<=200?120:Infinity; // minuti di recupero dopo 50, 100, 200; dai 400 in su nient'altro nello stesso turno
 const MIN={newyear2027:{'400 stile libero':11,'100 farfalla':10,'50 dorso':12,'100 rana':30,'50 stile libero':21,'50 farfalla':6,'100 dorso':20,'50 rana':18,'100 stile libero':35,'100 misti':25}};
 const STD={50:15,100:20,200:25,400:20,800:40,1500:60};
 const TUTTE=['stile libero:50,100,200,400,800,1500','dorso:50,100,200','rana:50,100,200','farfalla:50,100,200','misti:100,200,400'].flatMap(s=>{const[n,d]=s.split(':');return d.split(',').map(x=>x+' '+n)});
@@ -31,12 +31,13 @@ function scegli(){const g=bozza();
  const s=migliore(c);prima=[...g];g.splice(0,g.length,...s,...g.filter(isS));
  nota='Scelte '+s.length+' gare tra le tue preferite. Controlla e premi Salva.';draw()}
 function apri(){const set=F(),o=el('div','');
- o.style.cssText='position:fixed;inset:0;overflow:auto;background:Canvas;color:CanvasText;color-scheme:light dark;padding:16px;z-index:99';
+ o.style.cssText='position:fixed;inset:0;overflow:auto;background:var(--bg);color:var(--tx);padding:16px;z-index:99';
  const G=el('div','');G.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0';
  TUTTE.forEach(x=>{const b=btn('',()=>{set.has(x)?set.delete(x):set.add(x);segna()}),segna=()=>{const on=set.has(x);b.textContent=(on?'★ ':'')+x;b.setAttribute('aria-pressed',on);b.style.cssText='min-height:48px;margin:0;border:'+(on?'3px':'1px')+' solid currentColor'};segna();G.append(b)});
  const err=el('p','');
- o.append(el('h2','Gare preferite di '+me),el('p','Tocca le gare che ti piacciono.'),G,err,
-  btn('Salva preferite',async()=>{const gare=[...set];err.textContent='Salvo…';try{await call({azione:'preferite',atleta:me,gare});P[me]=gare;o.remove();prima=null;nota='Preferite salvate.';draw()}catch(e){err.textContent='NON salvato: '+e.message}}),
+ const tasti=el('div','');tasti.style.cssText='display:flex;flex-direction:column;gap:12px;margin-top:8px';
+ o.append(el('h2','Gare preferite di '+me),el('p','Tocca le gare che ti piacciono.'),G,err,tasti);
+ tasti.append(btn('Salva preferite',async()=>{const gare=[...set];err.textContent='Salvo…';try{await call({azione:'preferite',atleta:me,gare});P[me]=gare;o.remove();prima=null;nota='Preferite salvate.';draw()}catch(e){err.textContent='NON salvato: '+e.message}}),
   btn('Chiudi senza salvare',()=>o.remove()));
  document.body.append(o)}
 $('who').after(pref);$('list').before(auto,info);
