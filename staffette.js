@@ -32,20 +32,21 @@ window.proposte=(m,S,T)=>{const r=REG[m.id.replace(/[\d_-].*$/,'')];if(!r)return
    else{const x=caso(c.length),y=caso(c.length);[c[x],c[y]]=[c[y],c[x]]}
    const r=prova(c);if(i%500===0||r.p>=prova(ord).p)ord=c;if(r.p>best.p)best=r}
   return{...best,fuori:lista.filter(o=>!best.usati.has(o))}};
- const out=['','STAFFETTE CONSIGLIATE (proposta, decide l\'istruttrice)','Criterio: far nuotare tutti, poi la velocità. Ultimo tempo sui 50, senza cambi lanciati.'];
+ const out=['','STAFFETTE CONSIGLIATE'],STILE={DO:'Dorso',RA:'Rana',FA:'Farfalla',SL:'Stile'};
  const gia=new Set(),tutti=new Set();
  m.turni.filter(t=>t.staffette).forEach(t=>{const reg=r.t.find(x=>t.gare.includes(x[0]));if(!reg)return;
   const mista=reg[1]==='mista',st=mista?['DO','RA','FA','SL']:['SL','SL','SL','SL'];
   const disp=Object.keys(S).filter(n=>S[n].includes('Staffette '+t.nome.toLowerCase())&&A.some(a=>a.n===n)).sort().map(n=>({...info(n),t:Object.fromEntries(st.map(s=>[s,tempo(n,s)]))}));
   disp.forEach(o=>tutti.add(o.n));
-  reg[2].forEach(tipo=>{const res=componi(disp,st,tipo,r.limite,gia);
-   out.push('','4x50 '+reg[1]+' '+TIPO[tipo]+' ('+t.nome.toLowerCase()+')');
+  reg[2].forEach(tipo=>{const res=componi(disp,st,tipo,r.limite,gia);if(!res.sq.length)return;
+   out.push('','4X50 '+(reg[1]+' '+TIPO[tipo]).toUpperCase()+' - '+t.nome);
    res.sq.forEach((f,i)=>{const manca=f.q.some((o,j)=>!o.t[st[j]]);
-    out.push((i+1)+') cat. '+f.k+', '+(manca?'tempo totale non calcolabile':fmt(f.v))+': '+f.q.map((o,j)=>(mista?st[j]+' ':'')+o.n+' '+(o.t[st[j]]?fmt(o.t[st[j]]):'(senza tempo)')).join(', '))});
-   if(!res.sq.length)out.push('Nessuna formazione possibile.');
-   if(res.fuori.length)out.push('Fuori da questa: '+res.fuori.map(o=>o.n+(o.e<25?' (M20)':'')).join(', '));
+    out.push('','Squadra '+(i+1)+' · M'+f.k.split('-')[0]+(manca?'':' · '+fmt(f.v)));
+    f.q.forEach((o,j)=>out.push('   '+(mista?STILE[st[j]]+': ':'')+o.n+' '+(o.t[st[j]]?fmt(o.t[st[j]]):'(senza tempo)')))});
+   if(res.fuori.length)out.push('','Restano fuori: '+res.fuori.map(o=>o.n).join(', '));
    res.usati.forEach(o=>gia.add(o.n))})});
- const mai=[...tutti].filter(n=>!gia.has(n));
- if(tutti.size)out.push('','Disponibili: '+tutti.size+'. Senza nessuna staffetta: '+(mai.join(', ')||'nessuno'));
- return out.length>3?out:[]};
+ if(!tutti.size)return[];
+ if(out.length===2)out.push('Servono almeno 4 disponibili (2 uomini e 2 donne per la mista).');
+ else{const mai=[...tutti].filter(n=>!gia.has(n));if(mai.length)out.push('','Senza nessuna staffetta: '+mai.join(', '))}
+ return out};
 })();
