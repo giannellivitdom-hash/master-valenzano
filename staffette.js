@@ -43,10 +43,7 @@ window.proposte=(m,S,T)=>{const r=REG[m.id.replace(/[\d_-].*$/,'')];if(!r)return
    res.sq.forEach((f,i)=>{const manca=f.q.some((o,j)=>!o.t[st[j]]);
     out.push('','Squadra '+(i+1)+' · M'+f.k.split('-')[0]+(manca?'':' · '+fmt(f.v)));
     f.q.forEach((o,j)=>out.push('   '+(mista?STILE[st[j]]+': ':'')+o.n+' '+(o.t[st[j]]?fmt(o.t[st[j]]):'(senza tempo)')))});
-   if(res.fuori.length)out.push('','Restano fuori: '+res.fuori.map(o=>o.n).join(', '));
    res.usati.forEach(o=>gia.add(o.n))})});
- if(!tutti.size)return[];
- if(out.length===2)out.push('Servono almeno 4 disponibili (2 uomini e 2 donne per la mista).');
- else{const mai=[...tutti].filter(n=>!gia.has(n));if(mai.length)out.push('','Senza nessuna staffetta: '+mai.join(', '))}
+ if(out.length===2)return[];
  return out};
 })();
