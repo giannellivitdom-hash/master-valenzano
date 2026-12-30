@@ -192,8 +192,11 @@ const AR=[[9, [["Risultati", "2° TROFEO CHRISTMAS SWIM 2024.pdf"]]], [10, [["Ri
 [1,[["Risultati","Campionato Regionale Master 2026.pdf"]]],
 [0,[["Risultati","3° TROFEO CHRISTMAS SWIM 12.2025.pdf"]]]];
 function archivio(){
- const ys=[...new Set(AR.map(x=>M[x[0]].d.slice(0,4)))].sort().reverse();
- $("#app").innerHTML=`${back}<h1>Archivio meeting</h1><p class="sub">I PDF dei risultati ufficiali, divisi per anno. Contengono anche atleti di altre squadre.</p>`+ys.map((y,j)=>`<details class="box"${j==0?" open":""}><summary><b>${y}</b></summary>${AR.filter(x=>M[x[0]].d.slice(0,4)==y).sort((a,b)=>M[a[0]].d<M[b[0]].d?1:-1).map(x=>{const m=M[x[0]];return`<div class="ar"><b>${m.n}</b><br><small>${dt(m.d)} · vasca ${m.v} m</small><br>${x[1].map(f=>`<a class="back" href="pdf/${f[2]||y}/${encodeURIComponent(f[1])}?v=2" target="_blank" rel="noopener">${f[0]} (PDF)</a>`).join(" · ")}${x[2]?`<a class="back" href="${x[2]}" target="_blank" rel="noopener">Risultati online</a>`:""}</div>`}).join("")}</details>`).join("");
+ const L=M.map((m,i)=>{const a=AR.find(x=>x[0]==i),gia=a?a[1]:[];
+  const auto=(m.f||[]).filter(p=>!gia.some(f=>f[1]==p.slice(5))).map(p=>["Risultati",p.slice(5),p.slice(0,4)]);
+  return a||auto.length?[i,[...gia,...auto],a&&a[2]]:null}).filter(Boolean);
+ const ys=[...new Set(L.map(x=>M[x[0]].d.slice(0,4)))].sort().reverse();
+ $("#app").innerHTML=`${back}<h1>Archivio meeting</h1><p class="sub">I PDF dei risultati ufficiali, divisi per anno. Contengono anche atleti di altre squadre.</p>`+ys.map((y,j)=>`<details class="box"${j==0?" open":""}><summary><b>${y}</b></summary>${L.filter(x=>M[x[0]].d.slice(0,4)==y).sort((a,b)=>M[a[0]].d<M[b[0]].d?1:-1).map(x=>{const m=M[x[0]];return`<div class="ar"><b>${m.n}</b><br><small>${dt(m.d)} · vasca ${m.v} m</small><br>${x[1].map(f=>`<a class="back" href="pdf/${f[2]||y}/${encodeURIComponent(f[1])}?v=2" target="_blank" rel="noopener">${f[0]} (PDF)</a>`).join(" · ")}${x[2]?`<a class="back" href="${x[2]}" target="_blank" rel="noopener">Risultati online</a>`:""}</div>`}).join("")}</details>`).join("");
 }
 
 let CS=new Set(),CV=25,CE="ALL",CEV=[];
