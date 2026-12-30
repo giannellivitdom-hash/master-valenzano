@@ -1,0 +1,25 @@
+name: Importa risultati
+on:
+  push:
+    paths: ['pdf/20*/*.pdf', 'pdf/importa.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  importa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python3 pdf/importa.py
+      - name: Salva e ripubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet dati.js && exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -m "Risultati aggiornati dai PDF" dati.js
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
