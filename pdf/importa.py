@@ -56,6 +56,7 @@ A, M, R = json.loads(s[a0:a1]), json.loads(s[m0:m1]), json.loads(s[r0:r1])
 nomi = {norm(a['n']): i for i, a in enumerate(A)}
 
 letti, titoli, note, fuori = collections.defaultdict(dict), {}, [], set()
+pdf = collections.defaultdict(list)
 for f in sorted(glob.glob('pdf/20*/*.pdf')):
     nome = os.path.basename(f)[:-4]
     testo = subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout
@@ -67,11 +68,13 @@ for f in sorted(glob.glob('pdf/20*/*.pdf')):
         note.append(f'Data non trovata, PDF saltato: {nome}')
         continue
     letti[d].update(tempi)
+    pdf[d].append(f.replace(os.sep, '/'))
     vasca = re.search(r'V\.\s*(25|50)\s*m|\b(50)m\b', testo[:1500] + ' ' + nome)
     titolo = next(' '.join(x.split()) for x in testo.split('\n') if x.strip())
     titoli.setdefault(d, (titolo, int(vasca[1] or vasca[2]) if vasca else None))
 
-nuovi = 0
+nuovi = link = 0
+manuali = open('index.html', encoding='utf-8').read()
 for d, tempi in sorted(letti.items()):
     j = next((k for k, m in enumerate(M) if m['d'] == d), None)
     if j is None:
@@ -90,8 +93,14 @@ for d, tempi in sorted(letti.items()):
             note.append(f"Aggiunto: {A[i]['n']} {e} {t / 100:.2f} s ({d})")
         elif presenti[i, e] != t:
             note.append(f"DA CONTROLLARE: {A[i]['n']} {e} {d}: sito {presenti[i, e] / 100:.2f}, PDF {t / 100:.2f}")
+    # link nell'Archivio per i PDF non ancora elencati a mano in index.html
+    for p in pdf[d]:
+        if os.path.basename(p) not in manuali and p[4:] not in M[j].get('f', []):
+            M[j].setdefault('f', []).append(p[4:])
+            link += 1
+            note.append(f'Link in Archivio: {p[4:]}')
 
-if nuovi:
+if nuovi or link:
     R.sort(key=lambda x: (x[0], x[1], x[2]))
     s = (s[:m0] + json.dumps(M, ensure_ascii=False) + s[m1:r0]
          + json.dumps(R, ensure_ascii=False) + s[r1:])
