@@ -44,6 +44,7 @@ window.proposte=(m,S,T)=>{const r=REG[m.id.replace(/[\d_-].*$/,'')];if(!r)return
     out.push('','Squadra '+(i+1)+' · M'+f.k.split('-')[0]+(manca?'':' · '+fmt(f.v)));
     f.q.forEach((o,j)=>out.push('   '+(mista?STILE[st[j]]+': ':'')+o.n+' '+(o.t[st[j]]?fmt(o.t[st[j]]):'(senza tempo)')))});
    res.usati.forEach(o=>gia.add(o.n))})});
- if(out.length===2)return[];
+ if(!tutti.size)return[];
+ if(out.length===2)out.push('','Nessuna squadra completa');
  return out};
 })();
