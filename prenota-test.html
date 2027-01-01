@@ -69,8 +69,16 @@ const scadenza=c=>c.slice(8,10)+'/'+c.slice(5,7)+' ore '+c.slice(11);
 if(!API)$('err').textContent='Configura prima il collegamento al foglio di prova.';
 $('go').disabled=!API;
 $('collegaTest').onclick=()=>{
-  const u=$('apiTest').value.trim().replace(/\\/+$/,'');
-  const validoTest=/^https:\\/\\/script\\.google\\.com\\/macros\\/s\\/[^/]+\\/dev$/.test(u);
+  let u=$('apiTest').value.trim();
+  while(u.endsWith('/')) u=u.slice(0,-1);
+  let validoTest=false;
+  try {
+    const parsed=new URL(u);
+    validoTest=parsed.protocol==='https:' &&
+      parsed.hostname==='script.google.com' &&
+      /^\\/macros\\/s\\/[^/]+\\/dev$/.test(parsed.pathname) &&
+      !parsed.search && !parsed.hash;
+  } catch (_) { validoTest=false; }
   if(!validoTest){
     API='';
     $('go').disabled=true;
