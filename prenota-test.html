@@ -76,7 +76,7 @@ $('collegaTest').onclick=()=>{
     const parsed=new URL(u);
     validoTest=parsed.protocol==='https:' &&
       parsed.hostname==='script.google.com' &&
-      /^\\/macros\\/s\\/[^/]+\\/dev$/.test(parsed.pathname) &&
+      /^\/macros\/s\/[^/]+\/dev$/.test(parsed.pathname) &&
       !parsed.search && !parsed.hash;
   } catch (_) { validoTest=false; }
   if(!validoTest){
