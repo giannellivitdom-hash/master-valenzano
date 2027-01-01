@@ -1,0 +1,137 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>TEST — Prenotazione gare · Master Valenzano</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="tema.js"></script>
+<style>
+:root{--bg:#eef3fb;--card:#fff;--tx:#0f1b4d;--mu:#55648a;--ac:#1534a3;--ln:#cfdaf0;--ok:#0a7d3c;--ko:#b3261e;--sel:#e1ebff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#080f2e;--card:#101b47;--tx:#eaf0fb;--mu:#a9b8dc;--ac:#a7c7e3;--ln:#25367d;--ok:#4cd187;--ko:#ff8a80;--sel:#1b2c6b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#080f2e;--card:#101b47;--tx:#eaf0fb;--mu:#a9b8dc;--ac:#a7c7e3;--ln:#25367d;--ok:#4cd187;--ko:#ff8a80;--sel:#1b2c6b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:1.05rem/1.35 system-ui,sans-serif}
+header{background:linear-gradient(135deg,#0405c1,#1f4eaa);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px}
+h1{font-size:1.3rem;margin:0 0 4px}h2{font-size:1.1rem;margin:20px 0 8px}
+main{max-width:34rem;margin:auto;padding:0 12px 16px}
+select{width:100%;font:inherit;min-height:56px;padding:0 10px;border:2px solid var(--ac);border-radius:12px;background:var(--card);color:var(--tx)}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.r.on{background:var(--sel);border-color:var(--ac)}.r b{display:block}.r small{color:var(--ok);font-weight:700}
+button{font:inherit;font-weight:700;min-height:52px;min-width:8.5rem;border-radius:12px;border:2px solid var(--ac);background:var(--ac);color:var(--card);padding:6px 12px;touch-action:manipulation}
+.on button,.sec{background:var(--card);color:var(--ko);border-color:var(--ko)}button.off{opacity:.45}
+.bar{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--ln);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar button{width:100%}#st{font-size:.9rem;font-weight:700;margin-bottom:6px;text-align:center}button:disabled{opacity:.45}
+.mu{color:var(--mu);font-size:.95rem}
+a{color:inherit}input{width:100%;font:inherit;min-height:52px;border:2px solid var(--ac);border-radius:12px;padding:0 10px;background:var(--card);color:var(--tx)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--ln);padding:6px;text-align:left}.sc{overflow-x:auto}.mt{display:block;width:100%;text-align:left;margin-bottom:8px;background:var(--card);color:var(--tx);border-color:var(--ln)}.mt[aria-pressed=true]{background:var(--sel);border-color:var(--ac);border-width:4px}.mt span{display:block;font-weight:400;font-size:.9rem}</style>
+<header><a href="index.html">← Torna alla squadra</a><div style="font-weight:900;letter-spacing:.08em;background:#8b1e1e;color:#fff;padding:7px 10px;border-radius:8px;display:inline-block;margin:8px 0">PAGINA DI COLLAUDO — SOLO TEST</div><h1 id="tit">Prenotazione gare · TEST</h1><div id="info"></div></header>
+<main>
+<section id="test-setup" class="r" style="display:block;border:3px solid #b3261e;margin-top:12px">
+  <h2 style="margin-top:0;color:#b3261e">Collegamento al foglio di PROVA</h2>
+  <p><b>Usa soltanto l'indirizzo copiato da “Verifica deployment” del progetto Apps Script del foglio test.</b></p>
+  <p>Per sicurezza questa pagina accetta solo indirizzi che terminano in <code>/dev</code> e rifiuta quelli <code>/exec</code>.</p>
+  <label for="apiTest">Indirizzo di prova Apps Script</label>
+  <input id="apiTest" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/dev">
+  <p><button id="collegaTest" type="button">Imposta collegamento di prova</button></p>
+  <p id="apiState" role="status">Collegamento non ancora impostato. Nessuna richiesta viene inviata finché non configuri l'indirizzo e premi “Entra”.</p>
+</section>
+<div id="login"><h2>Codice di squadra</h2><input id="code" autocomplete="off" aria-label="Codice di squadra"><p><button id="go">Entra</button></p></div>
+<p id="err" role="alert"></p>
+<div id="app" hidden><h2>1. Chi sei?</h2><select id="who" aria-label="Il tuo nome"></select>
+<div id="meet"></div><div id="body" hidden><p class="r" id="sum"></p><p><b>2. Premi “Seleziona”</b> sulle gare (<span id="lim"></span>).<br><b>3. Premi “Salva”</b> in basso.</p><div id="list"></div><p><button class="sec" id="clr">Cancella tutto</button></p></div>
+<h2>Squadra</h2><p><button id="tb">Mostra la tabella</button> </p><p id="dl" hidden><button id="pdf">Scarica PDF</button> <button id="wa">Invia o copia testo</button> <button id="csv">Scarica Excel</button></p><div id="tab" class="sc"></div></div>
+</main>
+<div class="bar" id="bar" hidden><div id="st" role="status"></div><button id="save"></button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="dati.js"></script>
+<script src="staffette.js"></script>
+<script>
+let API = '';
+const $=i=>document.getElementById(i);let code='',L=[],S={},m,me='',msg='',busy=false,arm=false,last=0,T={},conTempi=false;const bozze={},bozzeT={};
+const call=async o=>{const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,code})});const j=await r.json();if(j.errore)throw Error(j.errore);return j};
+const load=async()=>{const j=await call({azione:'leggi'});if(!j.meetings)throw Error('Il Foglio va aggiornato.');L=j.meetings;S=j.scelte;conTempi=!!j.tempi;T=j.tempi||{};window.PREF=j.preferite||{};m=L.find(x=>m&&x.id===m.id)||L[0]};
+const fail=e=>{$('err').textContent=e instanceof TypeError?'Connessione non riuscita. Riprova.':e.message};
+const isS=x=>x.startsWith('Staffette');
+const salvate=(x=m)=>S[x.id][me]||[];
+const bozza=(x=m)=>bozze[x.id+'|'+me]||(bozze[x.id+'|'+me]=[...salvate(x)]);
+// Tempi: l'ultimo in archivio (dati.js, qualsiasi vasca); se manca, quello scritto a mano
+const SIG={'stile libero':'SL',dorso:'DO',rana:'RA',farfalla:'FA',misti:'MI'};
+const ultimo=(n,g)=>{const i=A.findIndex(a=>a.n===n),[d,...s]=g.split(' '),k=SIG[s.join(' ')]+d;return R.filter(r=>r[0]===i&&r[2]===k&&r[3]>0).sort((a,b)=>M[a[1]].d.localeCompare(M[b[1]].d)).pop()};
+const fmt=c=>{const min=Math.floor(c/6000),s=(c%6000/100).toFixed(2);return min?min+':'+s.padStart(5,'0'):s};
+const valido=t=>/^(\d{1,2}:[0-5]\d|\d{2})\.\d{1,2}$/.test(t);
+const salvatiT=(x=m,n=me)=>(T[x.id]||{})[n]||{};
+const bozzaT=(x=m)=>bozzeT[x.id+'|'+me]||(bozzeT[x.id+'|'+me]={...salvatiT(x)});
+const aMano=(n,g,t)=>Object.fromEntries(g.filter(x=>!isS(x)&&!ultimo(n,x)&&t[x]).map(x=>[x,t[x]]));
+const firma=t=>JSON.stringify(Object.entries(aMano(me,bozza(),t)).sort());
+const voce=(n,g)=>{const u=ultimo(n,g),t=salvatiT(m,n)[g];if(u){const v=M[u[1]].v;return g+' '+fmt(u[3])+(v==m.vasca?'':' (vasca '+v+')')}return g+(t&&valido(t)?' '+t+' (a mano)':' (senza tempo)')};
+const conT=(n,g)=>testo(g.map(x=>isS(x)?x:voce(n,x)));
+const same=(x=m)=>[...bozza(x)].sort().join()===[...salvate(x)].sort().join()&&(x!==m||!me||firma(bozzaT())===firma(salvatiT()));
+const ind=()=>bozza().filter(x=>!isS(x));
+const turno=x=>m.turni.find(t=>t.gare.includes(x));
+const blocco=x=>ind().length>=m.max?'Hai già '+m.max+' gare. Premi “Rimuovi” su una.':m.maxTurno&&ind().filter(y=>turno(y)===turno(x)).length>=m.maxTurno?'Massimo '+m.maxTurno+' gare in questo turno.':'';
+function testo(g){const s=g.filter(isS).map(x=>x.slice(10));return[...g.filter(x=>!isS(x)),...(s.length?['staffette '+s.join(' e ')]:[])].join(', ')}
+const scadenza=c=>c.slice(8,10)+'/'+c.slice(5,7)+' ore '+c.slice(11);
+if(!API)$('err').textContent='Configura prima il collegamento al foglio di prova.';
+$('go').disabled=!API;
+$('collegaTest').onclick=()=>{
+  const u=$('apiTest').value.trim().replace(/\\/+$/,'');
+  const validoTest=/^https:\\/\\/script\\.google\\.com\\/macros\\/s\\/[^/]+\\/dev$/.test(u);
+  if(!validoTest){
+    API='';
+    $('go').disabled=true;
+    $('apiState').textContent='Indirizzo non valido. Incolla l’URL del foglio di prova che termina esattamente in /dev.';
+    $('apiState').style.color='var(--ko)';
+    return;
+  }
+  API=u;
+  $('go').disabled=false;
+  $('apiState').textContent='Collegamento di prova impostato. Ora inserisci il codice squadra e premi “Entra”.';
+  $('apiState').style.color='var(--ok)';
+};
+$('go').onclick=async()=>{code=$('code').value.trim();$('err').textContent='Attendi…';try{await load();$('err').textContent='';$('login').hidden=true;$('app').hidden=false;
+$('who').add(new Option('Scegli il tuo nome…',''));A.forEach(a=>$('who').add(new Option(a.n,a.n)));draw()}catch(e){fail(e)}};
+function el(tag,testo){const e=document.createElement(tag);e.textContent=testo;return e}
+function row(x,yes){const g=bozza(),on=g.includes(x),no=!on&&!isS(x)&&blocco(x),d=el('div',''),b=el('button',on?'✕ Rimuovi':yes),sp=el('span','');d.className='r'+(on?' on':'');
+sp.append(el('b',x));if(on)sp.append(el('small','✓ Selezionata'));let campo;
+if(on&&!isS(x)){const u=ultimo(me,x);
+if(u){const k=M[u[1]];sp.append(el('div','Ultimo tempo: '+fmt(u[3])+' ('+k.d.split('-').reverse().join('/')+', vasca '+k.v+')'))}
+else if(conTempi){campo=el('input','');campo.inputMode='text';campo.placeholder='Tempo (facoltativo), es. 36.50 o 1:18.40';campo.setAttribute('aria-label','Tempo '+x);campo.value=bozzaT()[x]||'';campo.disabled=m.chiusa;campo.oninput=()=>{bozzaT()[x]=campo.value.trim().replace(/,/g,'.');msg='';stato()}}
+else sp.append(el('div','Nessun tempo in archivio'))}
+if(no)b.className='off';b.disabled=m.chiusa;
+b.onclick=()=>{if(Date.now()-last<500)return;last=Date.now();msg='';arm=false;if(on)g.splice(g.indexOf(x),1);else if(no)msg=no;else g.push(x);draw()};d.append(sp,b);if(campo)d.append(campo);return d}
+function draw(){$('tit').textContent=m.nome;$('info').textContent=m.data+' · vasca '+m.vasca+' m · iscrizioni fino al '+scadenza(m.chiusura);
+const M=$('meet');M.textContent='';M.append(el('h2','Meeting aperti'+(L.length>1?': scegli':'')));
+L.forEach(x=>{const b=el('button',x.nome);b.className='mt';b.setAttribute('aria-pressed',x===m);b.append(el('span','Chiude il '+scadenza(x.chiusura)+(me?' · '+(!same(x)?'⚠ Da salvare':salvate(x).length?'✓ Prenotato':'Da compilare'):'')));b.onclick=()=>{m=x;msg='';arm=false;$('tab').textContent='';$('dl').hidden=true;draw()};M.append(b)});
+$('body').hidden=$('bar').hidden=!me;if(!me)return;
+$('lim').textContent='massimo '+m.max+(m.maxTurno?', '+m.maxTurno+' per turno':'')+' in tutto il meeting';
+const G=$('list');G.textContent='';m.turni.forEach(t=>{G.append(el('h2',t.nome));t.gare.forEach(x=>G.append(row(x,'Seleziona')));if(t.staffette)G.append(row('Staffette '+t.nome.toLowerCase(),'Sono disponibile'))});
+$('sum').textContent='La tua scelta salvata: '+(conT(me,salvate())||'nessuna');
+stato()}
+function stato(){
+$('st').textContent=m.chiusa?'Iscrizioni chiuse':msg||(same()?(salvate().length?'✓ Scelta salvata':'Nessuna scelta salvata'):'⚠ NON ancora salvato')+' · gare '+ind().length+'/'+m.max;
+$('save').textContent=busy?'Salvo…':'Salva per '+me;$('save').disabled=busy||m.chiusa||same();$('clr').disabled=m.chiusa;$('clr').textContent=arm?'Premi ancora per confermare':'Cancella tutto'}
+$('who').onchange=e=>{me=e.target.value;msg='';arm=false;draw()};
+$('clr').onclick=()=>{if(arm)bozza().length=0;arm=!arm;draw()};
+$('save').onclick=async()=>{const x=m,n=me,g=[...bozza()],t=aMano(n,g,bozzaT());
+if(Object.values(t).some(v=>!valido(v))){msg='Tempo scritto male: usa 36.50 o 1:18.40';return stato()}
+busy=true;msg='';draw();try{await call({azione:'salva',meeting:x.id,atleta:n,gare:g,tempi:t});S[x.id][n]=g;(T[x.id]||(T[x.id]={}))[n]=t}catch(e){msg=e instanceof TypeError?'NON salvato: controlla la connessione':'NON salvato: '+e.message}busy=false;draw()};
+const nomi=()=>Object.keys(S[m.id]).filter(n=>S[m.id][n].length).sort();
+const H=['Atleta','Gare','Staffette'];
+const rows=()=>nomi().map(n=>{const g=S[m.id][n];return[n,g.filter(x=>!isS(x)).map(x=>voce(n,x)).join(', '),g.filter(isS).map(x=>x.slice(10)).join(' e ')]});
+const staff=()=>m.turni.filter(t=>t.staffette).map(t=>{const s=nomi().filter(n=>S[m.id][n].includes('Staffette '+t.nome.toLowerCase()));return'Staffette '+t.nome.toLowerCase()+': '+s.length+(s.length?' ('+s.join(', ')+')':'')});
+const coda=()=>window.proposte?proposte(m,S[m.id],T):[];
+const titolo=x=>/^(STAFFETTE CONSIGLIATE|4X50|Squadra)/.test(x);
+const resoconto=()=>[m.nome+' - '+m.data,'',...nomi().map((n,i)=>(i+1)+'. '+n+': '+conT(n,S[m.id][n])),'','Atleti prenotati: '+nomi().length,...staff(),...coda()];
+$('tb').onclick=async()=>{try{await load()}catch(e){return fail(e)}draw();const T=el('table','');
+[H,...rows()].forEach(a=>{const tr=T.insertRow();a.forEach(v=>tr.insertCell().textContent=v)});$('tab').replaceChildren(el('p',m.nome),T,...['Atleti prenotati: '+nomi().length,...staff()].map(t=>el('p',t)),...coda().filter(Boolean).map(t=>{const d=el('div',t.trim());d.style.cssText=titolo(t)?'font-weight:800;margin-top:'+(t[0]==='S'&&t[1]==='q'?'12px':'22px'):t[0]===' '?'padding:2px 0 2px 16px':'margin-top:10px';if(t.startsWith('4X50'))d.style.cssText+=';border-bottom:2px solid var(--ac);padding-bottom:4px';return d}));$('dl').hidden=false};
+$('pdf').onclick=()=>{if(!window.jspdf){$('err').textContent='PDF non disponibile: usa il testo.';return}const d=new jspdf.jsPDF();let y=18;
+resoconto().forEach(r=>{const b=titolo(r),rientro=r.startsWith('   ');if((r.startsWith('4X50')&&y>225)||(r.startsWith('Squadra')&&y>245)){d.addPage();y=18}d.setFont('helvetica',b?'bold':'normal');d.setFontSize(r.startsWith('4X50')?13:12);d.splitTextToSize(r.trim()||' ',175).forEach(l=>{if(y>282){d.addPage();y=18}d.text(l,rientro?22:15,y);y+=r?6.5:4})});d.save('prenotazioni-'+m.id+'.pdf')};
+$('wa').onclick=async()=>{const text=resoconto().map(r=>titolo(r)?'*'+r+'*':r).join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('wa').textContent='Copiato ✓'}}catch(e){}};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows(),...coda().map(x=>{const a=/^ {3}(?:(\w+): )?(.+?) (\d[\d:.]*|\(senza tempo\))$/.exec(x);return a?['',a[1]||'Stile',a[2],a[3]]:[x]})].map(r=>r.map(v=>'"'+v+'"').join(';')).join('\n')],{type:'text/csv'}));a.download='prenotazioni-'+m.id+'.csv';a.click()};
+</script></html>
+<script>
+(()=>{const a=document.createElement('a');a.textContent='📄 Apri locandina';a.target='_blank';a.rel='noopener';
+a.style.cssText='display:none;margin-top:8px;padding:10px 14px;border:2px solid currentColor;border-radius:8px;color:inherit;font-weight:700;text-decoration:none';
+document.getElementById('info').after(a);
+const prima=draw;
+draw=function(){prima();a.style.display='none';const id=m.id,u='pdf/locandine/'+id+'.pdf';
+fetch(u,{method:'HEAD'}).then(r=>{if(r.ok&&m.id===id){a.href=u;a.style.display='inline-block'}}).catch(()=>{})};
+})();
+</script>
+<script src="consigli.js"></script>
+<script src="ritocchi.js"></script>
